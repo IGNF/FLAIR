@@ -1,6 +1,7 @@
 """Rebuild all public HTML pages in place with Python and Jinja2."""
 from pathlib import Path
 import re
+import hashlib
 import struct
 import json
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
@@ -16,6 +17,8 @@ def png_size(file):
         return struct.unpack('>II', stream.read(8))
 
 env.globals['png_size'] = png_size
+# Refresh the shared model styles on both homepages and both explorer pages.
+env.globals['models_version'] = hashlib.sha256((ROOT / 'assets/models.css').read_bytes()).hexdigest()[:12]
 env.globals['palettes'] = json.loads((ROOT/'_src/palettes.json').read_text('utf8'))
 env.globals['regions'] = json.loads((ROOT/'_src/regions.json').read_text('utf8'))
 

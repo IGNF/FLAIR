@@ -27,7 +27,7 @@
 <link rel="icon" href="{{base}}assets/mark.svg">
 <link rel="preload" href="{{base}}assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{base}}assets/site.css">
-{% if not page or kind=='model_explorer' %}<link rel="stylesheet" href="{{base}}assets/models.css">{% endif %}
+{% if not page or kind=='model_explorer' %}<link rel="stylesheet" href="{{base}}assets/models.css?v={{models_version}}">{% endif %}
 <link rel="stylesheet" href="{{base}}assets/discover.css">
 <script defer src="{{base}}assets/site.js"></script>
 {% if not page %}
