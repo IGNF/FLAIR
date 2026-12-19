@@ -1,0 +1,20 @@
+[
+  {
+    "id": "UU-S2-U2",
+    "archive": "data/train/D033-2018_LIDARHD/UU-S2-U2.zip",
+    "date": "2023-09-14",
+    "count": 4156149
+  },
+  {
+    "id": "UF-S2-U6",
+    "archive": "data/val/D033-2018_LIDARHD/UF-S2-U6.zip",
+    "date": "2023-09-14",
+    "count": 4394142
+  },
+  {
+    "id": "AF-S2-N9",
+    "archive": "data/train/D033-2018_LIDARHD/AF-S2-N9.zip",
+    "date": "2021-06-08",
+    "count": 4734482
+  }
+]

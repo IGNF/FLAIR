@@ -1,0 +1,120 @@
+{
+  "segment": {
+    "names": [
+      "Building",
+      "Greenhouse",
+      "Impervious surface",
+      "Other soil",
+      "Herbaceous",
+      "Vineyard",
+      "Brushwood",
+      "Infrastructure",
+      "Swimming pool",
+      "Water",
+      "Deciduous",
+      "Coniferous",
+      "Bridge",
+      "Agricultural soil",
+      "Soil under vegetation",
+      "Void"
+    ],
+    "colors": [
+      "#A44219",
+      "#C184CB",
+      "#76828e",
+      "#AB7255",
+      "#AFC869",
+      "#7A34CE",
+      "#6B5854",
+      "#E708D7",
+      "#00F2DB",
+      "#79A9CA",
+      "#798F48",
+      "#344E41",
+      "#023661",
+      "#D2A726",
+      "#AF9A73",
+      "#C4C4C4"
+    ],
+    "unknown_color": "#808080",
+    "unknown_name": "Unknown"
+  },
+  "forest": {
+    "names": [
+      "Not Forest",
+      "Forest",
+      "Void"
+    ],
+    "colors": [
+      "#D1AEA7",
+      "#487B43",
+      "#C4C4C4"
+    ],
+    "unknown_color": "#808080",
+    "unknown_name": "Unknown"
+  },
+  "habitat": {
+    "names": [
+      "Open",
+      "Forest",
+      "Mineral",
+      "Aquatic",
+      "Void"
+    ],
+    "colors": [
+      "#D2A726",
+      "#487B43",
+      "#48585E",
+      "#72BBDD",
+      "#C4C4C4"
+    ],
+    "unknown_color": "#808080",
+    "unknown_name": "Unknown"
+  },
+  "moisture": {
+    "names": [
+      "Humid",
+      "Mesic",
+      "Dry",
+      "Void"
+    ],
+    "colors": [
+      "#77B1CC",
+      "#8EAD70",
+      "#C5AD58",
+      "#C4C4C4"
+    ],
+    "unknown_color": "#808080",
+    "unknown_name": "Unknown"
+  },
+  "soil": {
+    "names": [
+      "Acidic",
+      "Alkaline",
+      "Void"
+    ],
+    "colors": [
+      "#C17DA2",
+      "#57B9BC",
+      "#C4C4C4"
+    ],
+    "unknown_color": "#808080",
+    "unknown_name": "Unknown"
+  },
+  "climate": {
+    "names": [
+      "Temperate",
+      "Mediterranean",
+      "Alpine",
+      "Void"
+    ],
+    "colors": [
+      "#9ACC7A",
+      "#EDC57C",
+      "#82AFD8",
+      "#C4C4C4"
+    ],
+    "unknown_color": "#808080",
+    "unknown_name": "Unknown"
+  }
+}

@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero" aria-label="FLAIR">
+<div class="viewer">
+  <div class="scenes">
+  {% for slug,place in [('annecy','Annecy · Haute-Savoie, 2020'),('finistere','Finistère, 2021'),('ariege','Ariège, 2019'),('rhone','Haute-Savoie, 2020')] %}
+    <div class="scene" data-place="{{place}}" {% if not loop.first %}hidden{% endif %}>
+    {% for kind in ['rgb','mask'] %}
+      <img class="{{kind}}" {{'src' if slug == 'annecy' else 'data-src'}}="assets/maps/{{slug}}-{{kind}}.webp" alt="" draggable="false">
+    {% endfor %}
+    </div>
+  {% endfor %}
+  </div>
+  <div class="shade"></div>
+  <div class="divider" role="slider" aria-label="{{t('Part de la photographie aérienne','Aerial image share')}}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68" tabindex="0">
+    <span>{{icon('split')}}</span>
+  </div>
+  <div class="tags"><span>{{icon('image')}} {{t('Orthophoto','Orthophoto')}}</span><span>{{icon('layers')}} {{t('Annotations','Labels')}}</span></div>
+  <button class="circle expand" aria-label="{{t('Agrandir le comparateur','Expand comparison')}}" aria-pressed="false">{{icon('expand')}}{{icon('cross')}}</button>
+</div>
+<details class="legend"><summary>{{icon('layers')}} {{t('Légende','Legend')}} {{icon('chev')}}</summary>
+<ul>{% for color,label in classes %}<li><i style="background:#{{color}}"></i>{{label}}</li>{% endfor %}</ul>
+<small>© IGN · FLAIR #1 · 20 cm<br>{{ext('https://github.com/IGNF/FLAIR-HUB/blob/main/color-styles/flair-hub-qgis-style-cosia-num.qml', t('Palette CoSIA','CoSIA palette'))}}</small></details>
+<div class="wrap intro">
+  <h1><span class="sr">FLAIR</span>{{logo()}}</h1>
+  <p class="full-name"><b>F</b>rench <b>L</b>and cover from <b>A</b>erospace <b>I</b>mage<b>R</b>y</p>
+  <p class="lead">{{t('Des jeux de données ouverts et des modèles d’IA de l’IGN pour cartographier l’occupation du sol à très haute résolution.', 'Open datasets and AI models from IGN for very high resolution land cover mapping across France.')}}</p>
+  <div class="actions">
+    <a class="btn primary" href="#datasets">{{t('Explorer les données','Explore datasets')}} {{icon('down')}}</a>
+    <a class="btn glass" href="#papers">{{icon('book')}} Publications</a>
+  </div>
+</div>
+<div class="wrap controls">
+  <button class="circle prev" aria-label="{{t('Scène précédente','Previous scene')}}">{{icon('left')}}</button>
+  <button class="circle next" aria-label="{{t('Scène suivante','Next scene')}}">{{icon('right')}}</button>
+  <span class="count">01 <i>/</i> 04</span>
+  <span class="place">{{icon('pin')}} <span aria-live="polite">Annecy · Haute-Savoie, 2020</span></span>
+</div>
+</section>
+{% include "numbers.html" %}
+<section class="wrap block" id="datasets">
+<div class="section-head">
+<h2>{{t('Jeux de données','Datasets')}}</h2>
+<button class="compare" data-open="matrix">{{icon('compare')}} {{t('Comparer les jeux','Compare datasets')}}</button>
+</div>
+<div class="cards">
+{% for d in datasets %}
+<a class="card" href="{{url(d.path)}}">
+  <div class="cover"><img src="assets/maps/{{d.code}}.webp" alt="">
+    <span class="year">{{d.year}}</span><span class="circle">{{icon('out')}}</span>
+    <h3>{{d.name}}</h3>
+  </div>
+  <div class="card-body"><p>{{[t('Six modalités pour cartographier l’occupation du sol et les cultures.', 'Six modalities for land cover and crop mapping.'), t('Images aériennes et séries temporelles Sentinel-2 sur une année.', 'Aerial images paired with a year of Sentinel-2 observations.'), t('Segmentation des images aériennes et adaptation à de nouveaux territoires.', 'Aerial image segmentation and adaptation to new areas.')][loop.index0]}}</p>
+  <div class="meta">{{num(d.area)}} km² <span></span> {{num(d.patches)}} {{t('dalles','patches')}}</div></div>
+</a>
+{% endfor %}
+</div>
+<dialog id="matrix" aria-labelledby="compare-title">
+<div class="section-head"><h3 id="compare-title">{{t('Comparer les jeux','Compare datasets')}}</h3><button class="circle close" aria-label="{{t('Fermer','Close')}}">{{icon('cross')}}</button></div>
+<div class="scroll"><table>
+<thead><tr><th>{{t('Caractéristique','Feature')}}</th>{% for d in datasets %}<th><a href="{{url(d.path)}}">{{d.name}} ↗</a></th>{% endfor %}</tr></thead>
+<tbody>
+{% for cells in [
+(t('Surface','Area'),'2 528 km²','817 km²','812 km²'),
+(t('Domaines','Domains'),74,50,50),
+(t('Dalles','Patches'),num(241100),num(77762),num(77412)),
+(t('Résolution aérienne','Aerial resolution'),'20 cm','20 cm','20 cm'),
+(t('Données satellite','Satellite data'),'SPOT 6/7, Sentinel-1 & 2','Sentinel-2','—'),
+(t('Images historiques','Historical images'),'1947–1965','—','—'),
+(t('Classes du sol','Land cover classes'),19,19,19),
+(t('Types de culture','Crop types'),23,'—','—'),
+(t('Modèle','Model'),'UPerFuse','U-T&T','U-Net')] %}
+<tr>{% for cell in cells %}<td>{{cell}}</td>{% endfor %}</tr>
+{% endfor %}
+</tbody></table></div></dialog>
+</section>
+{% include "explore.html" %}
+{% include "models.html" %}
+
+<section class="wrap block" id="papers"><h2>Publications</h2>
+{% for d in datasets %}
+{% set pdf='https://arxiv.org/pdf/'+['2506.07080','2310.13336','2211.12979'][loop.index0] %}
+{% set doi= d.paper if d==hub else 'https://doi.org/10.48550/arXiv.'+d.paper.split('/')[-1] %}
+<article class="paper"><div class="paper-id"><strong>{{d.name}}</strong><div class="venue">{{d.journal}} · {{d.year}}</div></div>
+<div><h3>{{ext(d.paper,d.title)}}</h3>
+<p>{{d.authors}}</p>
+<div class="links">
+<a href="{{doi}}" target="_blank" rel="noopener" title="{{doi}}">DOI{{' arXiv' if d!=hub}} {{icon('out')}}</a>
+{% if d == hub %}{{ext(pdf,'PDF','file')}}{{ext('https://arxiv.org/abs/2506.07080',t('Prépublication','Preprint'))}}
+{% elif d == two %}{{ext('https://proceedings.neurips.cc/paper_files/paper/2023/file/353ca88f722cdd0c481b999428ae113a-Paper-Datasets_and_Benchmarks.pdf','PDF')}}{{ext('https://neurips.cc/media/PosterPDFs/NeurIPS%202023/73621.png?t=1699528363.252194','Poster')}}{{ext('https://arxiv.org/abs/2305.14467','FLAIR #2 Data Paper')}}
+{% else %}{{ext('https://arxiv.org/pdf/2211.12979','PDF')}}{% endif %}
+</div>{{citation(d)}}</div></article>
+{% endfor %}
+</section>
+
+{% endblock %}

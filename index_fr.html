@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLAIR · Observation de la Terre · IGN</title>
+<meta name="description" content="Jeux de données, modèles et publications de l’IGN pour cartographier l’occupation du sol par intelligence artificielle.">
+<link rel="alternate" hreflang="en" href="./index.html">
+<link rel="icon" href="./assets/mark.svg">
+<link rel="preload" href="./assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./assets/site.css">
+<link rel="stylesheet" href="./assets/models.css"><link rel="stylesheet" href="./assets/discover.css">
+<script defer src="./assets/site.js"></script>
+<script defer src="assets/coverage.js"></script>
+<script defer src="assets/tiles/layers.js"></script>
+<script defer src="assets/explore.js"></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 21V3m-8 8 8-8 8 8"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2c-6 6-6 14 0 20 6-6 6-14 0-20Z"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+<symbol id="i-quote" viewBox="0 0 24 24"><path d="M3 17h7V9H6l2-4H5L3 9ZM14 17h7V9h-4l2-4h-3l-2 4Z"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M2 7 12 2l10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M15 3 9 21"/></symbol>
+<symbol id="i-compare" viewBox="0 0 24 24"><path d="M9 4H3v16h6zm6 0v16h6V4ZM12 2v20"/></symbol>
+<symbol id="i-cross" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+<symbol id="i-split" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M3 15v6h18v-6M12 2v13m-5-5 5 5 5-5"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6m-6 5h6"/></symbol>
+<symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2 2 7v10l10 5 10-5V7ZM2 7l10 5 10-5M12 12v10"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 17l5-5 4 4 4-6 5 6M10 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0"/></symbol>
+<symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.66 22.61c.58.1.8-.25.8-.56v-2.17c-3.25.71-3.93-1.37-3.93-1.37-.52-1.35-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.77 2.71 1.26 3.38.96.1-.76.4-1.27.74-1.56-2.59-.3-5.31-1.3-5.31-5.78 0-1.27.45-2.32 1.2-3.13-.12-.3-.52-1.49.12-3.1 0 0 .99-.32 3.21 1.19a11 11 0 0 1 5.84 0c2.22-1.51 3.21-1.19 3.21-1.19.64 1.61.24 2.8.12 3.1.75.81 1.2 1.86 1.2 3.13 0 4.49-2.73 5.48-5.33 5.77.42.36.79 1.07.79 2.16v3.2c0 .31.21.67.81.56A11.6 11.6 0 0 0 12 .7"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+</svg><a class="skip" href="#main">Aller au contenu</a>
+<header><div class="wrap bar">
+<a class="identity" href="./index_fr.html" aria-label="IGN FLAIR"><img src="./assets/ign.png" width="60" height="40" alt="IGN"><svg class="wordmark" aria-hidden="true" viewBox="0 0 354 82" fill="currentColor">
+  <path d="M1 1h61v16H20v17h37v16H20v31H1zM74 1h19v63h36v17H74z"/>
+  <path fill="var(--flair-blue)" d="M137 81 171 1h18l34 80-43-24zm43-54-9 22 9-5 9 5z" fill-rule="evenodd"/>
+  <path fill="var(--flair-blue)" d="M233 1h19v80h-19z"/>
+  <path d="M270 1h42c19 0 31 10 31 27 0 12-6 21-16 25l23 28h-24l-20-25h-17v25h-19zm19 16v23h21q14 0 14-12 0-11-14-11z" fill-rule="evenodd"/>
+</svg></a>
+<nav id="menu" aria-label="Navigation principale">
+<a href="./index_fr.html#top" aria-current=page>Accueil</a>
+<details class="dropdown">
+<summary >Jeux de données <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chev"/></svg></summary>
+<div><a href="./index_fr.html#datasets">Tous les jeux</a>
+<a href="./FLAIR-HUB/flairhub_fr.html">FLAIR-HUB <small>2026</small></a><a href="./FLAIR2/flair_2_fr.html">FLAIR #2 <small>2023</small></a><a href="./FLAIR1/flair_1_fr.html">FLAIR #1 <small>2022</small></a><a href="./index_fr.html#coverage">Comparateur <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-layers"/></svg></a>
+<a href="./FLAIR-HUB/extensions_fr.html">Extensions FLAIR-HUB <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-right"/></svg></a>
+</div>
+</details>
+<a href="./index_fr.html#models">Modèles &amp; code</a>
+<a href="./index_fr.html#papers">Publications</a>
+<a href="./index_fr.html#about">À propos</a>
+</nav>
+<div class="tools">
+<details class="dropdown lang"><summary><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-globe"/></svg> FR <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chev"/></svg></summary>
+<div><a href="./index.html" lang="en">English</a></div>
+</details>
+<button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Menu"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-menu"/></svg></button>
+</div>
+</div></header>
+<main id="main">
+<section class="hero" aria-label="FLAIR">
+<div class="viewer">
+  <div class="scenes">
+    <div class="scene" data-place="Annecy · Haute-Savoie, 2020" >
+      <img class="rgb" src="assets/maps/annecy-rgb.webp" alt="" draggable="false">
+      <img class="mask" src="assets/maps/annecy-mask.webp" alt="" draggable="false">
+    </div>
+    <div class="scene" data-place="Finistère, 2021" hidden>
+      <img class="rgb" data-src="assets/maps/finistere-rgb.webp" alt="" draggable="false">
+      <img class="mask" data-src="assets/maps/finistere-mask.webp" alt="" draggable="false">
+    </div>
+    <div class="scene" data-place="Ariège, 2019" hidden>
+      <img class="rgb" data-src="assets/maps/ariege-rgb.webp" alt="" draggable="false">
+      <img class="mask" data-src="assets/maps/ariege-mask.webp" alt="" draggable="false">
+    </div>
+    <div class="scene" data-place="Haute-Savoie, 2020" hidden>
+      <img class="rgb" data-src="assets/maps/rhone-rgb.webp" alt="" draggable="false">
+      <img class="mask" data-src="assets/maps/rhone-mask.webp" alt="" draggable="false">
+    </div>
+  </div>
+  <div class="shade"></div>
+  <div class="divider" role="slider" aria-label="Part de la photographie aérienne" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68" tabindex="0">
+    <span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-split"/></svg></span>
+  </div>
+  <div class="tags"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-image"/></svg> Orthophoto</span><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-layers"/></svg> Annotations</span></div>
+  <button class="circle expand" aria-label="Agrandir le comparateur" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-expand"/></svg><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-cross"/></svg></button>
+</div>
+<details class="legend"><summary><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-layers"/></svg> Légende <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chev"/></svg></summary>
+<ul><li><i style="background:#ce7079"></i>Bâtiment</li><li><i style="background:#987752"></i>Surface perméable</li><li><i style="background:#a6aab7"></i>Surface imperméable</li><li><i style="background:#bbb096"></i>Sol nu</li><li><i style="background:#3375a1"></i>Eau</li><li><i style="background:#126421"></i>Conifères</li><li><i style="background:#4c9129"></i>Feuillus</li><li><i style="background:#b5c335"></i>Broussailles</li><li><i style="background:#b08290"></i>Vigne</li><li><i style="background:#8cd76a"></i>Surface herbacée</li><li><i style="background:#decf55"></i>Culture</li><li><i style="background:#d0a349"></i>Terre labourée</li><li><i style="background:#62d0ff"></i>Piscine</li><li><i style="background:#e9effe"></i>Neige</li><li><i style="background:#e48e4d"></i>Coupe</li><li><i style="background:#222222"></i>Mixte</li><li><i style="background:#222222"></i>Ligneux</li><li><i style="background:#b9e2d4"></i>Serre</li><li><i style="background:#222222"></i>Indéterminé</li></ul>
+<small>© IGN · FLAIR #1 · 20 cm<br><a href="https://github.com/IGNF/FLAIR-HUB/blob/main/color-styles/flair-hub-qgis-style-cosia-num.qml" target="_blank" rel="noopener">Palette CoSIA <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a></small></details>
+<div class="wrap intro">
+  <h1><span class="sr">FLAIR</span><svg class="wordmark" aria-hidden="true" viewBox="0 0 354 82" fill="currentColor">
+  <path d="M1 1h61v16H20v17h37v16H20v31H1zM74 1h19v63h36v17H74z"/>
+  <path fill="var(--flair-blue)" d="M137 81 171 1h18l34 80-43-24zm43-54-9 22 9-5 9 5z" fill-rule="evenodd"/>
+  <path fill="var(--flair-blue)" d="M233 1h19v80h-19z"/>
+  <path d="M270 1h42c19 0 31 10 31 27 0 12-6 21-16 25l23 28h-24l-20-25h-17v25h-19zm19 16v23h21q14 0 14-12 0-11-14-11z" fill-rule="evenodd"/>
+</svg></h1>
+  <p class="full-name"><b>F</b>rench <b>L</b>and cover from <b>A</b>erospace <b>I</b>mage<b>R</b>y</p>
+  <p class="lead">Des jeux de données ouverts et des modèles d’IA de l’IGN pour cartographier l’occupation du sol à très haute résolution.</p>
+  <div class="actions">
+    <a class="btn primary" href="#datasets">Explorer les données <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down"/></svg></a>
+    <a class="btn glass" href="#papers"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-book"/></svg> Publications</a>
+  </div>
+</div>
+<div class="wrap controls">
+  <button class="circle prev" aria-label="Scène précédente"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-left"/></svg></button>
+  <button class="circle next" aria-label="Scène suivante"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-right"/></svg></button>
+  <span class="count">01 <i>/</i> 04</span>
+  <span class="place"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pin"/></svg> <span aria-live="polite">Annecy · Haute-Savoie, 2020</span></span>
+</div>
+</section>
+<section class="facts"><div class="wrap">
+<a href="FLAIR-HUB/flairhub_fr.html"><span class="over">FLAIR-HUB <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></span>En chiffres</a>
+<div><strong>241 100</strong>dalles annotées</div>
+<div><strong>2 528 km²</strong>de couverture</div>
+<div><strong>2 822</strong>zones d’intérêt</div>
+<div><strong>20 cm</strong>de résolution aérienne</div>
+</div></section><section class="wrap block" id="datasets">
+<div class="section-head">
+<h2>Jeux de données</h2>
+<button class="compare" data-open="matrix"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-compare"/></svg> Comparer les jeux</button>
+</div>
+<div class="cards">
+<a class="card" href="FLAIR-HUB/flairhub_fr.html">
+  <div class="cover"><img src="assets/maps/FLAIR-HUB.webp" alt="">
+    <span class="year">2026</span><span class="circle"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></span>
+    <h3>FLAIR-HUB</h3>
+  </div>
+  <div class="card-body"><p>Six modalités pour cartographier l’occupation du sol et les cultures.</p>
+  <div class="meta">2 528 km² <span></span> 241 100 dalles</div></div>
+</a>
+<a class="card" href="FLAIR2/flair_2_fr.html">
+  <div class="cover"><img src="assets/maps/FLAIR-2.webp" alt="">
+    <span class="year">2023</span><span class="circle"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></span>
+    <h3>FLAIR #2</h3>
+  </div>
+  <div class="card-body"><p>Images aériennes et séries temporelles Sentinel-2 sur une année.</p>
+  <div class="meta">817 km² <span></span> 77 762 dalles</div></div>
+</a>
+<a class="card" href="FLAIR1/flair_1_fr.html">
+  <div class="cover"><img src="assets/maps/FLAIR-1.webp" alt="">
+    <span class="year">2022</span><span class="circle"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></span>
+    <h3>FLAIR #1</h3>
+  </div>
+  <div class="card-body"><p>Segmentation des images aériennes et adaptation à de nouveaux territoires.</p>
+  <div class="meta">812 km² <span></span> 77 412 dalles</div></div>
+</a>
+</div>
+<dialog id="matrix" aria-labelledby="compare-title">
+<div class="section-head"><h3 id="compare-title">Comparer les jeux</h3><button class="circle close" aria-label="Fermer"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-cross"/></svg></button></div>
+<div class="scroll"><table>
+<thead><tr><th>Caractéristique</th><th><a href="FLAIR-HUB/flairhub_fr.html">FLAIR-HUB ↗</a></th><th><a href="FLAIR2/flair_2_fr.html">FLAIR #2 ↗</a></th><th><a href="FLAIR1/flair_1_fr.html">FLAIR #1 ↗</a></th></tr></thead>
+<tbody>
+<tr><td>Surface</td><td>2 528 km²</td><td>817 km²</td><td>812 km²</td></tr>
+<tr><td>Domaines</td><td>74</td><td>50</td><td>50</td></tr>
+<tr><td>Dalles</td><td>241 100</td><td>77 762</td><td>77 412</td></tr>
+<tr><td>Résolution aérienne</td><td>20 cm</td><td>20 cm</td><td>20 cm</td></tr>
+<tr><td>Données satellite</td><td>SPOT 6/7, Sentinel-1 &amp; 2</td><td>Sentinel-2</td><td>—</td></tr>
+<tr><td>Images historiques</td><td>1947–1965</td><td>—</td><td>—</td></tr>
+<tr><td>Classes du sol</td><td>19</td><td>19</td><td>19</td></tr>
+<tr><td>Types de culture</td><td>23</td><td>—</td><td>—</td></tr>
+<tr><td>Modèle</td><td>UPerFuse</td><td>U-T&amp;T</td><td>U-Net</td></tr>
+</tbody></table></div></dialog>
+</section>
+<section class="wrap atlas lab" id="coverage">
+<div class="atlas-panel">
+<div class="over">FLAIR-HUB · Échantillon de 7 dalles</div>
+<h2>Comparer les modalités</h2>
+<div class="atlas-display">
+<svg id="map" viewBox="64000 -7140000 1210000 1120000" aria-hidden="true"><g class="boundaries"></g></svg>
+<button class="map-pin" data-index="0" aria-label="Loire-Atlantique · D044-2020_UN-S2-22_4-9" title="Loire-Atlantique · D044-2020_UN-S2-22_4-9" style="left:19.21504132231405%;top:39.46839285714286%">1</button><button class="map-pin" data-index="1" aria-label="Marne · D051-2019_AU-S1-12_5-3" title="Marne · D051-2019_AU-S1-12_5-3" style="left:57.88165289256198%;top:20.963303571428572%">2</button><button class="map-pin" data-index="2" aria-label="Rhône · D069-2020_UU-S1-10_10-7" title="Rhône · D069-2020_UU-S1-10_10-7" style="left:65.51487603305785%;top:56.28401785714286%">3</button><button class="map-pin" data-index="3" aria-label="Loire-Atlantique · D044-2020_AA-S1-45_2-4" title="Loire-Atlantique · D044-2020_AA-S1-45_2-4" style="left:24.783305785123968%;top:40.028035714285714%">4</button><button class="map-pin" data-index="4" aria-label="Vendée · D085-2019_FN-S1-6_3-8" title="Vendée · D085-2019_FN-S1-6_3-8" style="left:25.21520661157025%;top:49.379285714285714%">5</button><button class="map-pin" data-index="5" aria-label="Alpes-Maritimes · D006-2020_NV-S1-8_1-5" title="Alpes-Maritimes · D006-2020_NV-S1-8_1-5" style="left:77.34586776859504%;top:70.41883928571428%">6</button><button class="map-pin" data-index="6" aria-label="Haut-Rhin · D068-2021_UU-S1-12_4-3" title="Haut-Rhin · D068-2021_UU-S1-12_4-3" style="left:79.32793388429752%;top:31.769017857142856%">7</button></div>
+<a class="credit" href="https://github.com/gregoiredavid/france-geojson" target="_blank" rel="noopener">© IGN · france-geojson</a>
+</div>
+<div class="atlas-card">
+<div class="atlas-picker">
+<button aria-label="Dalle précédente"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-left"/></svg></button>
+<select class="patch" aria-label="Dalle">
+<option value="0" data-tile="0" data-keys="1,3,2,10,7,6,8,19" data-crop="Hors parcelle" data-id="D044-2020_UN-S2-22_4-9">1 · Loire-Atlantique · 2020</option>
+<option value="1" data-tile="1" data-keys="3,2,10,9,7,8" data-crop="Herbe, vigne" data-id="D051-2019_AU-S1-12_5-3">2 · Marne · 2019</option>
+<option value="2" data-tile="2" data-keys="3,2,10,11,7" data-crop="Orge" data-id="D069-2020_UU-S1-10_10-7">3 · Rhône · 2020</option>
+<option value="3" data-tile="3" data-keys="1,18,3,2,10,11,7,6,8" data-crop="Autres cultures arables" data-id="D044-2020_AA-S1-45_2-4">4 · Loire-Atlantique · 2020</option>
+<option value="4" data-tile="4" data-keys="2,10,6,8" data-crop="Hors parcelle" data-id="D085-2019_FN-S1-6_3-8">5 · Vendée · 2019</option>
+<option value="5" data-tile="5" data-keys="4,10,7" data-crop="Hors parcelle" data-id="D006-2020_NV-S1-8_1-5">6 · Alpes-Maritimes · 2020</option>
+<option value="6" data-tile="6" data-keys="1,3,10,7,8" data-crop="Hors parcelle" data-id="D068-2021_UU-S1-12_4-3">7 · Haut-Rhin · 2021</option>
+</select>
+<button aria-label="Dalle suivante"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-right"/></svg></button>
+</div>
+<div class="lab-controls">
+<label>À gauche
+<select><option value="rgb.webp" data-desc="Photo aérienne en couleurs naturelles · 20 cm" selected>BD ORTHO</option><option value="cosia.png" data-desc="Occupation du sol · 20 cm" >CoSIA</option><option value="old.png" data-desc="Photographie historique · 1947–1965 · 40 cm" >Archives</option><option value="ir.webp" data-desc="Proche infrarouge, rouge et vert · 20 cm" >Infrarouge</option><option value="height.webp" data-desc="Hauteur au-dessus du sol · bleu à jaune, de 0 à 20 m" >Hauteur</option><option value="spot.webp" data-desc="Image optique · environ 1,6 m" >SPOT 6/7</option><option value="s2.webp" data-desc="Médiane annuelle en couleurs naturelles · 10 m" >Sentinel-2</option><option value="asc.png" data-desc="Radar ascendant · médiane annuelle VV · 10 m" >Sentinel-1 ↗</option><option value="desc.png" data-desc="Radar descendant · médiane annuelle VV · 10 m" >Sentinel-1 ↘</option><option value="lpis.png" data-desc="Cultures déclarées · noir hors parcelle · 20 cm" >RPG</option></select>
+<small></small></label>
+<button class="invert" aria-label="Inverser" title="Inverser"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-compare"/></svg></button><label>À droite
+<select><option value="rgb.webp" data-desc="Photo aérienne en couleurs naturelles · 20 cm" >BD ORTHO</option><option value="cosia.png" data-desc="Occupation du sol · 20 cm" selected>CoSIA</option><option value="old.png" data-desc="Photographie historique · 1947–1965 · 40 cm" >Archives</option><option value="ir.webp" data-desc="Proche infrarouge, rouge et vert · 20 cm" >Infrarouge</option><option value="height.webp" data-desc="Hauteur au-dessus du sol · bleu à jaune, de 0 à 20 m" >Hauteur</option><option value="spot.webp" data-desc="Image optique · environ 1,6 m" >SPOT 6/7</option><option value="s2.webp" data-desc="Médiane annuelle en couleurs naturelles · 10 m" >Sentinel-2</option><option value="asc.png" data-desc="Radar ascendant · médiane annuelle VV · 10 m" >Sentinel-1 ↗</option><option value="desc.png" data-desc="Radar descendant · médiane annuelle VV · 10 m" >Sentinel-1 ↘</option><option value="lpis.png" data-desc="Cultures déclarées · noir hors parcelle · 20 cm" >RPG</option></select>
+<small></small></label>
+</div>
+<div class="sample-preview">
+<div class="reveal">
+<img src="./assets/tiles/0-cosia.png" alt="" loading="lazy">
+<img src="./assets/tiles/0-rgb.webp" alt="" loading="lazy">
+<span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-split"/></svg></span>
+<input type="range" min="0" max="100" value="52" aria-label="Part de la couche de gauche">
+</div>
+<div class="tile-id"></div>
+</div></div>
+<div class="atlas-key"><ul class="swatches"><li data-id="1"><i style="background:#ce7079"></i>Bâtiment</li><li data-id="2"><i style="background:#987752"></i>Surface perméable</li><li data-id="3"><i style="background:#a6aab7"></i>Surface imperméable</li><li data-id="4"><i style="background:#bbb096"></i>Sol nu</li><li data-id="5"><i style="background:#3375a1"></i>Eau</li><li data-id="6"><i style="background:#126421"></i>Conifères</li><li data-id="7"><i style="background:#4c9129"></i>Feuillus</li><li data-id="8"><i style="background:#b5c335"></i>Broussailles</li><li data-id="9"><i style="background:#b08290"></i>Vigne</li><li data-id="10"><i style="background:#8cd76a"></i>Surface herbacée</li><li data-id="11"><i style="background:#decf55"></i>Culture</li><li data-id="12"><i style="background:#d0a349"></i>Terre labourée</li><li data-id="13"><i style="background:#62d0ff"></i>Piscine</li><li data-id="14"><i style="background:#e9effe"></i>Neige</li><li data-id="15"><i style="background:#e48e4d"></i>Coupe</li><li data-id="16"><i style="background:#222222"></i>Mixte</li><li data-id="17"><i style="background:#222222"></i>Ligneux</li><li data-id="18"><i style="background:#b9e2d4"></i>Serre</li><li data-id="19"><i style="background:#222222"></i>Indéterminé</li></ul>
+<div class="crop-label"></div>
+</div>
+</section><section class="tint" id="models"><div class="wrap block">
+<div class="section-head"><h2>Modèles &amp; code</h2><a href="https://huggingface.co/collections/IGNF/flair-models" target="_blank" rel="noopener">Tous les modèles <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a></div>
+<div class="model-list">
+<article class="model-row current" id="model-FLAIR-HUB" aria-labelledby="name-FLAIR-HUB">
+<img class="prediction" src="./assets/FLAIR-HUB.png" alt="" loading="lazy">
+<div class="model-copy">
+<h3 id="name-FLAIR-HUB"><a href="FLAIR-HUB/flairhub_fr.html">FLAIR-HUB <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-right"/></svg></a></h3>
+<div class="model-kicker"><b>Maintenu</b>FLAIR-UPerFuse · Multimodal</div>
+<p>Pour vos nouveaux projets, FLAIR-HUB réunit les deux défis et étend la couverture à 2 528 km² avec six modalités.</p>
+</div>
+<div class="model-actions">
+<a class="repo" href="https://github.com/IGNF/FLAIR-HUB" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg> GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a>
+<a class="weights" href="https://huggingface.co/collections/IGNF/flair-hub-models-land-cover-lc-683ec04c4e19788e64aa032f" target="_blank" rel="noopener"><img src="./assets/huggingface.svg" alt="Hugging Face" width="23" height="21"> Occupation du sol <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a>
+
+<a class="weights" href="https://huggingface.co/collections/IGNF/flair-hub-models-crop-type-lpis-683ec0b087e93997f68f8605" target="_blank" rel="noopener"><img src="./assets/huggingface.svg" alt="Hugging Face" width="23" height="21"> Cultures <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a>
+
+</div></article>
+<div class="legacy-line">Archives des défis · Maintenance terminée</div><article class="model-row legacy" id="model-FLAIR-2" aria-labelledby="name-FLAIR-2">
+<img class="prediction" src="./assets/FLAIR-2.png" alt="" loading="lazy">
+<div class="model-copy">
+<h3 id="name-FLAIR-2"><a href="FLAIR2/flair_2_fr.html">FLAIR #2 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-right"/></svg></a></h3>
+<div class="model-kicker">U-T&amp;T · Multitemporel</div>
+<p>Combiner les images aériennes avec une année de séries temporelles Sentinel-2.</p>
+</div>
+<div class="model-actions">
+<a class="repo" href="https://github.com/IGNF/FLAIR-2" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg> GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a>
+<a class="request" href="mailto:flair@ign.fr?subject=FLAIR%202%20U-T%26T"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-mail"/></svg> Demander les poids</a>
+</div></article>
+<article class="model-row legacy" id="model-FLAIR-1" aria-labelledby="name-FLAIR-1">
+<img class="prediction" src="./assets/FLAIR-1.png" alt="" loading="lazy">
+<div class="model-copy">
+<h3 id="name-FLAIR-1"><a href="FLAIR1/flair_1_fr.html">FLAIR #1 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-right"/></svg></a></h3>
+<div class="model-kicker">U-Net · Aérien</div>
+<p>Segmenter les images aériennes à très haute résolution pour identifier l’occupation du sol.</p>
+</div>
+<div class="model-actions">
+<a class="repo" href="https://github.com/IGNF/FLAIR-1" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg> GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a>
+<a class="weights" href="https://huggingface.co/collections/IGNF/flair1-models-landcover-semantic-segmentation-65bb67415a5dbabc819a95de" target="_blank" rel="noopener"><img src="./assets/huggingface.svg" alt="Hugging Face" width="23" height="21"> Modèles préentraînés <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a>
+
+</div></article>
+</div></div></section>
+<section class="wrap block" id="papers"><h2>Publications</h2>
+<article class="paper"><div class="paper-id"><strong>FLAIR-HUB</strong><div class="venue">ISPRS JPRS · 2026</div></div>
+<div><h3><a href="https://doi.org/10.1016/j.isprsjprs.2026.04.017" target="_blank" rel="noopener">FLAIR-HUB: Large-scale multimodal dataset for land cover and crop mapping <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a></h3>
+<p>A. Garioud, S. Giordano, N. David, N. Gonthier</p>
+<div class="links">
+<a href="https://doi.org/10.1016/j.isprsjprs.2026.04.017" target="_blank" rel="noopener" title="https://doi.org/10.1016/j.isprsjprs.2026.04.017">DOI <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a>
+<a href="https://arxiv.org/pdf/2506.07080" target="_blank" rel="noopener">PDF <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-file"/></svg></a><a href="https://arxiv.org/abs/2506.07080" target="_blank" rel="noopener">Prépublication <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a>
+</div><details class="citation"><summary><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-quote"/></svg> BibTeX <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chev"/></svg></summary>
+<div><button data-copy><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-copy"/></svg> <span>Copier</span></button><pre>@article{GARIOUD2026271,
+title = {FLAIR-HUB: Large-scale multimodal dataset for land cover and crop mapping},
+author = {Anatol Garioud and Sébastien Giordano and Nicolas David and Nicolas Gonthier},
+journal = {ISPRS Journal of Photogrammetry and Remote Sensing},
+volume = {237},
+pages = {271-300},
+year = {2026},
+issn = {0924-2716},
+doi = {https://doi.org/10.1016/j.isprsjprs.2026.04.017},
+url = {https://www.sciencedirect.com/science/article/pii/S0924271626001899},
+}</pre></div></details></div></article>
+<article class="paper"><div class="paper-id"><strong>FLAIR #2</strong><div class="venue">NeurIPS · 2023</div></div>
+<div><h3><a href="https://arxiv.org/abs/2310.13336" target="_blank" rel="noopener">FLAIR: A Country-Scale Land Cover Semantic Segmentation Dataset From Multi-Source Optical Imagery <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a></h3>
+<p>A. Garioud, N. Gonthier, L. Landrieu, A. De Wit, M. Valette, M. Poupée, S. Giordano, B. Wattrelos</p>
+<div class="links">
+<a href="https://doi.org/10.48550/arXiv.2310.13336" target="_blank" rel="noopener" title="https://doi.org/10.48550/arXiv.2310.13336">DOI arXiv <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a>
+<a href="https://proceedings.neurips.cc/paper_files/paper/2023/file/353ca88f722cdd0c481b999428ae113a-Paper-Datasets_and_Benchmarks.pdf" target="_blank" rel="noopener">PDF <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a><a href="https://neurips.cc/media/PosterPDFs/NeurIPS%202023/73621.png?t=1699528363.252194" target="_blank" rel="noopener">Poster <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a><a href="https://arxiv.org/abs/2305.14467" target="_blank" rel="noopener">FLAIR #2 Data Paper <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a>
+</div><details class="citation"><summary><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-quote"/></svg> BibTeX <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chev"/></svg></summary>
+<div><button data-copy><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-copy"/></svg> <span>Copier</span></button><pre>@inproceedings{ign2023flair2,
+      title={FLAIR: a Country-Scale Land Cover Semantic Segmentation Dataset From Multi-Source Optical Imagery}, 
+      author={Anatol Garioud and Nicolas Gonthier and Loic Landrieu and Apolline De Wit and Marion Valette and Marc Poupée and Sébastien Giordano and Boris Wattrelos},
+      year={2023},
+      booktitle={Advances in Neural Information Processing Systems (NeurIPS) 2023},
+      doi={https://doi.org/10.48550/arXiv.2310.13336},
+}</pre></div></details></div></article>
+<article class="paper"><div class="paper-id"><strong>FLAIR #1</strong><div class="venue">arXiv · 2022</div></div>
+<div><h3><a href="https://arxiv.org/abs/2211.12979" target="_blank" rel="noopener">FLAIR #1: Semantic segmentation and domain adaptation dataset <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a></h3>
+<p>A. Garioud, S. Peillet, E. Bookjans, S. Giordano, B. Wattrelos</p>
+<div class="links">
+<a href="https://doi.org/10.48550/arXiv.2211.12979" target="_blank" rel="noopener" title="https://doi.org/10.48550/arXiv.2211.12979">DOI arXiv <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a>
+<a href="https://arxiv.org/pdf/2211.12979" target="_blank" rel="noopener">PDF <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a></div><details class="citation"><summary><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-quote"/></svg> BibTeX <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chev"/></svg></summary>
+<div><button data-copy><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-copy"/></svg> <span>Copier</span></button><pre>@article{ign2022flair1,
+  doi = {10.13140/RG.2.2.30183.73128/1},
+  url = {https://arxiv.org/pdf/2211.12979.pdf},
+  author = {Garioud, Anatol and Peillet, Stéphane and Bookjans, Eva and Giordano, Sébastien and Wattrelos, Boris},
+  title = {FLAIR #1: semantic segmentation and domain adaptation dataset},
+  publisher = {arXiv},
+  year = {2022}
+}</pre></div></details></div></article>
+</section>
+
+</main>
+<footer id="about">
+<div class="wrap">
+<div><a class="identity" href="./index_fr.html" aria-label="FLAIR"><svg class="wordmark" aria-hidden="true" viewBox="0 0 354 82" fill="currentColor">
+  <path d="M1 1h61v16H20v17h37v16H20v31H1zM74 1h19v63h36v17H74z"/>
+  <path fill="var(--flair-blue)" d="M137 81 171 1h18l34 80-43-24zm43-54-9 22 9-5 9 5z" fill-rule="evenodd"/>
+  <path fill="var(--flair-blue)" d="M233 1h19v80h-19z"/>
+  <path d="M270 1h42c19 0 31 10 31 27 0 12-6 21-16 25l23 28h-24l-20-25h-17v25h-19zm19 16v23h21q14 0 14-12 0-11-14-11z" fill-rule="evenodd"/>
+</svg></a>
+<p>Un projet de l’Institut national de l’information géographique et forestière.</p>
+<a href="https://www.ign.fr/" target="_blank" rel="noopener">IGN France <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a></div>
+<div><h3>Licence et attribution</h3>
+<p>Données © IGN, sous <a href="https://www.etalab.gouv.fr/wp-content/uploads/2018/11/open-licence.pdf" target="_blank" rel="noopener">Licence Ouverte 2.0 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a>. Citez l’article associé au jeu utilisé.</p></div>
+<div><h3>Contact</h3><a href="mailto:flair@ign.fr">flair@ign.fr <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a></div>
+<a class="circle" href="#top" aria-label="Haut de page"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-up"/></svg></a>
+</div>
+</footer>
+</body></html>

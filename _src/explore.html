@@ -1,0 +1,51 @@
+{% set channels = [
+('rgb.webp','BD ORTHO',t('Photo aérienne en couleurs naturelles · 20 cm','True-colour aerial image · 20 cm')),
+('cosia.png','CoSIA',t('Occupation du sol · 20 cm','Land cover · 20 cm')),
+('old.png',t('Archives','Archives'),t('Photographie historique · 1947–1965 · 40 cm','Historical photography · 1947–1965 · 40 cm')),
+('ir.webp',t('Infrarouge','Infrared'),t('Proche infrarouge, rouge et vert · 20 cm','Near infrared, red and green · 20 cm')),
+('height.webp',t('Hauteur','Height'),t('Hauteur au-dessus du sol · bleu à jaune, de 0 à 20 m','Height above ground · blue to yellow, 0 to 20 m')),
+('spot.webp','SPOT 6/7',t('Image optique · environ 1,6 m','Optical image · approx. 1.6 m')),
+('s2.webp','Sentinel-2',t('Médiane annuelle en couleurs naturelles · 10 m','Annual true-colour median · 10 m')),
+('asc.png','Sentinel-1 ↗',t('Radar ascendant · médiane annuelle VV · 10 m','Ascending radar · annual VV median · 10 m')),
+('desc.png','Sentinel-1 ↘',t('Radar descendant · médiane annuelle VV · 10 m','Descending radar · annual VV median · 10 m')),
+('lpis.png',t('RPG','LPIS'),t('Cultures déclarées · noir hors parcelle · 20 cm','Declared crop types · black outside plots · 20 cm'))] %}
+<section class="wrap atlas lab" id="coverage">
+<div class="atlas-panel">
+<div class="over">FLAIR-HUB · {{t('Échantillon de 7 dalles','7 sample patches')}}</div>
+<h2>{{t('Comparer les modalités','Compare layers')}}</h2>
+<div class="atlas-display">
+<svg id="map" viewBox="64000 -7140000 1210000 1120000" aria-hidden="true"><g class="boundaries"></g></svg>
+{% for s in samples %}<button class="map-pin" data-index="{{loop.index0}}" aria-label="{{s.name}} · {{s.id}}" title="{{s.name}} · {{s.id}}" style="left:{{(s.x-64000)/12100}}%;top:{{(7140000-s.y)/11200}}%">{{loop.index}}</button>{% endfor %}
+</div>
+<a class="credit" href="https://github.com/gregoiredavid/france-geojson" target="_blank" rel="noopener">© IGN · france-geojson</a>
+</div>
+<div class="atlas-card">
+<div class="atlas-picker">
+<button aria-label="{{t('Dalle précédente','Previous patch')}}">{{icon('left')}}</button>
+<select class="patch" aria-label="{{t('Dalle','Patch')}}">
+{% for s in samples %}{% set i=loop.index0 %}
+<option value="{{i}}" data-tile="{{i}}" data-keys="{{['1,3,2,10,7,6,8,19','3,2,10,9,7,8','3,2,10,11,7','1,18,3,2,10,11,7,6,8','2,10,6,8','4,10,7','1,3,10,7,8'][i]}}" data-crop="{{[t('Hors parcelle','Outside plots'),t('Herbe, vigne','Grasses, vineyard'),t('Orge','Barley'),t('Autres cultures arables','Other arable crops')][i] if i<4 else t('Hors parcelle','Outside plots')}}" data-id="{{s.id}}">{{loop.index}} · {{s.name}} · {{s.id[5:9]}}</option>
+{% endfor %}</select>
+<button aria-label="{{t('Dalle suivante','Next patch')}}">{{icon('right')}}</button>
+</div>
+<div class="lab-controls">
+{% for side in [0,1] %}
+<label>{{[t('À gauche','Left'),t('À droite','Right')][side]}}
+<select>{% for src,layer,desc in channels %}<option value="{{src}}" data-desc="{{desc}}" {{'selected' if loop.index0==side}}>{{layer}}</option>{% endfor %}</select>
+<small></small></label>
+{% if not side %}<button class="invert" aria-label="{{t('Inverser','Swap')}}" title="{{t('Inverser','Swap')}}">{{icon('compare')}}</button>{% endif %}
+{% endfor %}
+</div>
+<div class="sample-preview">
+<div class="reveal">
+<img src="{{base}}assets/tiles/0-cosia.png" alt="" loading="lazy">
+<img src="{{base}}assets/tiles/0-rgb.webp" alt="" loading="lazy">
+<span>{{icon('split')}}</span>
+<input type="range" min="0" max="100" value="52" aria-label="{{t('Part de la couche de gauche','Left layer share')}}">
+</div>
+<div class="tile-id"></div>
+</div></div>
+<div class="atlas-key"><ul class="swatches">{% for color,label in classes %}<li data-id="{{loop.index}}"><i style="background:#{{color}}"></i>{{label}}</li>{% endfor %}</ul>
+<div class="crop-label"></div>
+</div>
+</section>

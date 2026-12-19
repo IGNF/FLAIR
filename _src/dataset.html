@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+{% block content %}
+{% set ishub = page == hub %}
+{% set mb=t('Mo','MB') %}
+{% set gb=t('Go','GB') %}
+<section class="detail-cover">
+<img alt="" src="../assets/maps/{{page.code}}.webp">
+<div class="wrap">
+<a href="{{home}}#datasets">{{icon('left')}} {{t('Jeux de données','Datasets')}}</a>
+<h1>{{page.name}}</h1>
+<p>{{ {
+2026:t('Cartographier l’occupation du sol et les cultures à partir de six modalités complémentaires.', 'Mapping land cover and crops with six complementary modalities.'),
+2023:t('Combiner le détail des photographies aériennes et les variations saisonnières observées par Sentinel-2.', 'Pairing aerial detail with seasonal changes observed by Sentinel-2.'),
+2022:t('Segmenter les images aériennes et généraliser à de nouveaux territoires.', 'Segmenting aerial imagery and generalising to new regions.')
+}[page.year] }}</p>
+<div class="actions">
+<a href="#LINKS" class="btn primary">{{icon('download')}} {{t('Télécharger','Download')}}</a>
+<a href="https://github.com/IGNF/{{page.code}}" class="btn glass">{{icon('github')}} Code</a>
+<a href="{{page.paper}}" class="btn glass">{{icon('file')}} Article {{icon('out')}}</a>
+</div></div></section>
+<div class="wrap">
+<dl id="FIGURES" class="numbers">
+{% for n,label in [(num(page.area)+' km²',t('Surface couverte','Area covered')),(num(page.patches),t('Dalles de 512 × 512 px','512 × 512 px patches')),(page.domains,t('Domaines spatio-temporels','Spatiotemporal domains') if page==hub else t('Domaines','Domains')),('20 cm',t('Résolution des annotations','Label resolution'))] %}
+<div><dt>{{label}}</dt><dd>{{n}}</dd></div>{% endfor %}
+</dl>
+{% if ishub %}
+<a class="extension-entry" id="extensions" href="{{url('extensions')}}">
+<span>{{icon('layers')}} Extensions FLAIR-HUB</span>
+<span>{{t('Séries Sentinel-2 L3A et nuages de points LiDAR HD avec MALiBU3D','Sentinel-2 L3A time series and LiDAR HD point clouds with MALiBU3D')}}</span>
+<b>{{t('Découvrir les extensions','Explore extensions')}} {{icon('right')}}</b></a>
+{% endif %}
+<div class="docs">
+<aside>
+<a href="#overview">{{t('Présentation','Overview')}}</a>
+<a href="#LINKS">{{t('Téléchargements','Downloads')}}</a>
+<a href="#MODALITIES">{{t('Modalités','Modalities')}}</a>
+{% if ishub %}<a href="{{home}}#coverage">{{t('Comparateur','Compare layers')}} {{icon('right')}}</a>{% endif %}
+<a href="#SUPERVISION">{{t('Annotations','Labels')}}</a>
+<a href="#ARCHI">{{t('Modèle de référence','Baseline model')}}</a>
+<a href="#FLAIRs">{{t('Défis précédents','Past challenges') if ishub else t('Résultats du défi','Challenge results')}}</a>
+<a href="#citation">Citation</a>
+{% if ishub %}<a class="extension-nav" href="{{url('extensions')}}">Extensions {{icon('right')}}</a>{% endif %}
+</aside>
+<div>
+<section id="overview">
+<h2>{{t('Présentation','Overview')}}</h2>
+{% if ishub %}
+<p>{{t('FLAIR-HUB réunit FLAIR #1 et #2 et étend leur couverture à 2 822 zones en France. Ses 63,2 milliards de pixels annotés permettent de comparer différentes façons de combiner photographies aériennes, relief, radar et observations optiques au fil du temps.', 'FLAIR-HUB brings FLAIR #1 and #2 together and extends their coverage to 2,822 areas across France. Its 63.2 billion labelled pixels support experiments combining aerial photographs, elevation, radar and optical observations over time.')}}</p>
+{% elif page == two %}
+<p>{{t('Une photographie aérienne révèle les contours d’une parcelle. Une série temporelle montre comment sa végétation évolue. FLAIR #2 associe 51 244 acquisitions Sentinel-2 à 916 zones et plus de 20 milliards de pixels annotés.','An aerial photograph reveals field boundaries. A time series shows how vegetation changes. FLAIR #2 pairs 51,244 Sentinel-2 acquisitions with 916 areas and over 20 billion labelled pixels.')}}</p>
+{% else %}
+<p>{{t('Comment reconnaître une même classe de sol dans un département jamais vu à l’entraînement ? Le premier défi de l’IGN réserve 15 700 dalles issues de dix domaines au test. Les saisons, les conditions de prise de vue et la fréquence des classes y diffèrent de celles de l’entraînement.', 'How well can a model recognise land cover in a new region? IGN’s first challenge holds out 15,700 patches across ten domains for testing. Seasons, acquisition conditions and class frequencies differ from the training set.')}}</p>
+{% endif %}
+</section>
+<section id="LINKS">
+<h2>{{t('Téléchargements','Downloads')}}</h2>
+<div class="downloads">
+<a href="{{page.zip[-1]}}">{{icon('download')}} {{t('Échantillon','Sample')}} <span>ZIP · {{num(page.toy)}} {{mb}}</span></a>
+<a href="{{page.hf}}">{{icon('layers')}} {{t('Jeu complet','Full dataset')}} <span>Hugging Face {{icon('out')}}</span></a>
+</div>
+{% if ishub %}
+<p>{{t('Le jeu complet représente environ 750 Go et 2,5 millions de fichiers. Pour limiter le volume, sélectionnez les départements, les années et les modalités dans le navigateur de données.', 'The full dataset contains about 2.5 million files and weighs around 750 GB. Select departments, years and modalities in the dataset browser to download a subset.')}}</p>
+<div class="links">{{ext(page.hf+'/blob/main/flair-hub-HF-dl.py',t('Navigateur de données Python','Python dataset browser'))}}</div>
+{% else %}
+{% set labels=[t('Images aériennes · entraînement','Aerial · train'),t('Images aériennes · test','Aerial · test')] %}
+{% if page==two %}{% set labels=labels+['Sentinel-2 · '+t('entraînement','train'),'Sentinel-2 · test'] %}{% endif %}
+{% set labels=labels+[t('Annotations · entraînement','Labels · train'),t('Annotations · test','Labels · test'),t('Métadonnées aériennes','Aerial metadata')]+([t('Correspondances aérien / satellite','Aerial / satellite matching')] if page==two else [])+[t('Emprises des zones','Area boundaries')] %}
+{% set sizes=['54.5 '+gb,'14.5 '+gb,'509 '+mb,'130 '+mb,'1.1 '+mb,'401 '+t('ko','kB')] if page==one else ['54.5 '+gb,'14.6 '+gb,'24.5 '+gb,'6.5 '+gb,'509 '+mb,'114 '+mb,'1.3 '+mb,'357 '+t('ko','kB'),'65 '+t('ko','kB')] %}
+<details class="more"><summary>{{t('Télécharger par type de données','Download by data type')}} ({{labels|length}}) {{icon('chev')}}</summary>
+<div class="downloads">{% for label in labels %}
+<a href="{{page.zip[loop.index0]}}">{{icon('download')}} {{label}} <span>{{page.zip[loop.index0].split('.')[-1]|upper}} · {{sizes[loop.index0].replace('.',t(',','.'))}}</span></a>
+{% endfor %}</div></details>
+{% endif %}
+</section>
+<section id="MODALITIES">
+<h2>{{t('Modalités','Modalities')}}</h2>
+{% if ishub %}
+{% set heads = ['Source', t('Contenu','Content'), t('Résolution et format','Resolution and format'), t('Métadonnées','Metadata')] %}
+{% set inputs = [
+('BD ORTHO', ['AERIAL_RGBI'],
+ t('Rouge, vert, bleu et proche infrarouge','Red, green, blue and near infrared'),
+ '20 cm · UInt8',
+ t('Dates de prise de vue, caméras et statistiques radiométriques','Capture dates, cameras and radiometric statistics')),
+(t('BD ORTHO historique','Historical BD ORTHO'), ['AERIAL-RLT_PAN'],
+ t('Panchromatique, 1947–1965','Panchromatic imagery, 1947–1965'),
+ t('≈ 40 cm · 8 bits','≈ 40 cm · 8-bit'),
+ t('Dates, références des clichés originaux et statistiques radiométriques','Dates, original photograph references and radiometric statistics')),
+(t('Élévation','Elevation'), ['DEM_ELEV'],
+ t('Modèles de surface (MNS) et de terrain (MNT)','Surface (DSM) and terrain (DTM) models'),
+ t('MNS 20 cm, MNT 1 m · Float32','DSM 20 cm, DTM 1 m · Float32'),
+ t('Statistiques par bande. La différence MNS − MNT donne la hauteur des objets.','Per-band statistics. Subtract the DTM from the DSM to obtain object heights.')),
+('SPOT 6/7', ['SPOT_RGBI'],
+ t('Réflectance calibrée sur quatre bandes','Calibrated reflectance in four bands'),
+ t('1,6 m','1.6 m'),
+ t('Dates d’acquisition et statistiques radiométriques','Acquisition dates and radiometric statistics')),
+('Sentinel-2', ['SENTINEL2_TS'],
+ t('256 221 acquisitions, dix bandes optiques','256,221 acquisitions, ten optical bands'),
+ t('10,24 m','10.24 m'),
+ t('Dates et statistiques radiométriques. Masques de nuages et de neige fournis séparément.','Dates and radiometric statistics. Cloud and snow masks are supplied separately.')),
+('Sentinel-1', ['SENTINEL1-ASC_TS','SENTINEL1-DESC_TS'],
+ t('532 696 acquisitions radar VV et VH','532,696 VV and VH radar acquisitions'),
+ t('10,24 m','10.24 m'),
+ t('Dates et statistiques par série, en orbite ascendante ou descendante','Dates and statistics for each ascending or descending series'))
+] %}
+{% set labels = [
+('CoSIA', ['AERIAL_LABEL-COSIA'],
+ t('Occupation du sol par photo-interprétation','Land cover from aerial photo interpretation'),
+ '20 cm',
+ t('Statistiques par dalle, alignement sur la BD ORTHO','Patch statistics and alignment with BD ORTHO')),
+(t('RPG','LPIS'), ['ALL_LABEL-LPIS'],
+ t('Cultures déclarées à la PAC','Crop types from CAP declarations'),
+ '20 cm',
+ t('Année de la BD ORTHO. Les limites des parcelles peuvent différer de celles de CoSIA.','Same year as BD ORTHO. Parcel boundaries may differ from CoSIA.'))
+] %}
+<table class="modalities">
+<thead><tr>{% for head in heads %}<th scope="col">{{head}}</th>{% endfor %}</tr></thead>
+{% for group in [inputs,labels] %}
+<tbody>
+{% if loop.last %}<tr><th scope="rowgroup" colspan="4">{{t('Annotations','Labels')}}</th></tr>{% endif %}
+{% for name,codes,desc,res,meta in group %}
+<tr>
+<th scope="row">{{name}}{% for code in codes %}<code>{{code}}</code>{% endfor %}</th>
+{% for value in [desc,res,meta] %}<td data-label="{{heads[loop.index]}}">{{value}}</td>{% endfor %}
+</tr>
+{% endfor %}
+</tbody>
+{% endfor %}
+</table>
+<div class="links">{{ext(page.hf+'/blob/main/data/GLOBAL_ALL_MTD.zip',t('Métadonnées sur Hugging Face · ZIP de 2,1 Go','Metadata on Hugging Face · 2.1 GB ZIP'))}}</div>
+<p class="metadata-note">{{t('Les fichiers GeoPackage de l’archive indiquent aussi les emprises des dalles, les modalités disponibles et la répartition des données entre entraînement, validation et test.', 'The GeoPackage files also provide patch footprints, available modalities and the training, validation and test splits.')}}</p>
+<div class="links" id="explorer"><a href="{{home}}#coverage">{{icon('compare')}} {{t('Comparer les modalités sur sept dalles','Compare layers on seven sample patches')}} {{icon('right')}}</a></div>
+{{figure('FLAIR-HUB_overview_dark.png',t('Répartition géographique et sources de données','Geographic coverage and data sources'),true)}}
+{% elif page == two %}
+<p>{{t('Chaque dalle aérienne est rattachée à une zone satellite élargie pour conserver le contexte spatial malgré la différence de résolution. La série couvre un an et fournit des observations à plusieurs dates.', 'Each aerial patch maps to a larger satellite region to preserve spatial context across resolutions. Each time series spans one year.')}}</p>
+{{figure('flair_2_frise.png',t('Série temporelle Sentinel-2 et date de prise de vue aérienne','Sentinel-2 time series and aerial acquisition date'),true)}}
+{{figure('flair_2_spatial.png',t('Emboîtement des dalles et des super-zones','Patches and super-patches'),true)}}
+{% else %}
+<p>{{t('Chaque dalle de 102,4 m de côté associe quatre bandes de la BD ORTHO (rouge, vert, bleu et proche infrarouge) et une information d’altitude issue du RGE ALTI.', 'Each 102.4 m square patch combines four BD ORTHO bands (red, green, blue and near infrared) with elevation from RGE ALTI.')}}</p>
+<figure><img width="2400" height="1263" src="../assets/maps/ariege-rgb.webp" alt="{{t('Vue aérienne de l’Ariège','Aerial view in Ariège')}}"><img width="2400" height="1263" src="../assets/maps/ariege-mask.webp" alt="{{t('Annotations superposables','Aligned annotations')}}"></figure>
+{% endif %}
+</section>
+<section id="SUPERVISION"><h2>{{t('Annotations','Labels')}}</h2>
+{% if ishub %}
+<p>{{t('CoSIA décrit ce que les photo-interprètes observent au sol en 19 classes. Le registre parcellaire graphique (RPG) renseigne les cultures déclarées par les agriculteurs. Les 23 catégories de cultures du benchmark s’inscrivent dans une nomenclature hiérarchique allant jusqu’à 46 classes. Les limites peuvent différer entre les deux sources.', 'CoSIA records what experts see on the ground across 19 land cover classes. LPIS records crops declared by farmers. The benchmark uses 23 crop categories within a hierarchy of up to 46 classes. Boundaries may differ between the sources.')}}</p>
+<div class="pair">{{figure('NOM_cosia_'+lang+'.png','CoSIA',true)}}{{figure('NOM_lpis_'+lang+'.png',t('RPG','LPIS'),true)}}</div>
+{% else %}
+<p>{{t('Les experts ont distingué 19 classes par photo-interprétation. Le défi les regroupe en 13 classes pour limiter les effets du déséquilibre entre catégories. Les couleurs ci-dessous correspondent au comparateur du site.', 'Experts identified 19 classes by photo interpretation. The challenge groups them into 13 classes to limit the impact of class imbalance. Colours below match the site’s comparison tool.')}}</p>
+<details class="more"><summary>{{t('Fréquences par classe','Class frequencies')}} {{icon('chev')}}</summary>
+<div class="scroll"><table><thead><tr><th>ID</th><th>{{t('Classe','Class')}}</th><th>{{t('Entraînement','Train')}} (%)</th><th>Test (%)</th></tr></thead><tbody>
+{% for color,label in classes %}<tr><td>{{loop.index}}</td><td><i style="background:#{{color}}"></i>{{label}}</td>{% for value in page.freq[loop.index0] %}<td>{{value.replace('.',t(',','.'))}}</td>{% endfor %}</tr>{% endfor %}
+</tbody></table></div></details>
+{% endif %}
+</section>
+<section id="ARCHI">
+<h2>{{page.model}}</h2>
+{% if ishub %}
+<p>{{t('UPerFuse combine un Swin Transformer pour les structures spatiales et un encodeur U-TAE pour les séries temporelles. Un décodeur UPerNet transforme leurs caractéristiques fusionnées en carte. Les branches actives dépendent des modalités fournies.', 'UPerFuse combines a Swin Transformer for spatial features and a U-TAE encoder for time series. A UPerNet decoder turns the fused features into maps. Active branches depend on the input modalities.')}}</p>
+{{figure('FLAIR-HUB_arch_dark.png','FLAIR-UPerFuse',true)}}
+{% elif page==one %}
+<p>{{t('Le modèle U-Net utilise un encodeur ResNet34 préentraîné. Il peut intégrer les métadonnées de chaque dalle pour tenir compte des conditions de prise de vue.', 'The U-Net baseline uses a pretrained ResNet34 encoder. Patch metadata can be included to account for acquisition conditions.')}}</p>
+{% else %}
+<p>{{t('U-T&T combine deux branches. U-Net extrait les textures de l’image aérienne avec un encodeur ResNet34. U-TAE utilise un mécanisme d’attention pour pondérer les dates de la série Sentinel-2 à plusieurs résolutions.', 'U-T&T combines two branches. U-Net extracts aerial textures with a ResNet34 encoder. U-TAE uses attention to weight different dates in the Sentinel-2 series at several resolutions.')}}</p>
+{% endif %}
+<div class="links">{{ext('https://github.com/IGNF/'+page.code,'GitHub','github')}}<a href="{{home}}#model-{{page.code}}">{{icon('cube')}} {{t('Modèles et poids','Models and weights')}}</a></div>
+</section>
+<section id="FLAIRs">
+{% if ishub %}
+<h2>{{t('Défis précédents','Past challenges')}}</h2>
+<div class="links">
+{% for d in [one,two] %}
+<a href="{{base}}{{url(d.path)}}#FLAIRs">{{t('Résultats de ', '')}}{{d.name}}{{t('', ' results')}} {{icon('right')}}</a>
+{% endfor %}
+</div>
+{% else %}
+<h2>{{t('Résultats du défi ', '')}}{{page.name}}{{t('', ' challenge results')}}</h2>
+{% set results = ['businiao · 0.65920','Breizhchess · 0.65600','wangzhiyu918 · 0.64930'] if page==one else ['strakajk · 0.64130','Breizhchess · 0.63550','qwerty64 · 0.63510'] %}
+<h3>{{t('Podium sur le jeu de test','Test set podium')}}</h3>
+<ol>{% for r in results %}<li>{{r}}</li>{% endfor %}</ol>
+<div class="links">{{ext('https://codalab.lisn.upsaclay.fr/competitions/'+(page.contest|string),'CodaLab · '+t('défi clos','closed challenge'))}}</div>
+{% endif %}
+{% if page==one %}<p>{{t('Du 21 novembre 2022 au 21 mars 2023, avec le soutien de la','21 November 2022 to 21 March 2023, supported by')}} {{ext('https://www.sfpt.fr/','SFPT')}}.</p>
+{% elif page==two %}<p>{{t('Avec le soutien du','Supported by')}} {{ext('https://cnes.fr/','CNES')}} {{t('et de','and')}} {{ext('https://www.connectbycnes.fr/','Connect by CNES')}} · Copernicus / FPCUP</p>
+<img class="partners" width="1920" height="220" loading="lazy" src="../img/flair-2_logos-hd.png" alt="IGN, ENSG, CNES, Copernicus">
+{% endif %}
+</section>
+<section id="citation"><h2>Citation</h2>
+<p>{{page.authors}} ({{page.year}}). {{ext(page.paper,page.title)}}. {{page.journal}}.</p>
+{{citation(page)}}<div class="links"><a href="{{home}}#papers">{{t('Toutes les publications','All publications')}} {{icon('right')}}</a></div></section>
+</div></div></div>
+{% endblock %}
+{% macro figure(file, label, dark=false) %}
+{% set width,height = png_size(file) %}
+<figure><a href="../img/{{file}}" target="_blank" rel="noopener" class="{{'dark' if dark}}"><img src="../img/{{file}}" width="{{width}}" height="{{height}}" loading="lazy" alt="{{label}}"></a><figcaption>{{label}} {{icon('out')}}</figcaption></figure>
+{% endmacro %}

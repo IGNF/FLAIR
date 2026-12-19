@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLAIR #1 · Earth observation · IGN</title>
+<meta name="description" content="FLAIR #1: Semantic segmentation and domain adaptation dataset">
+<link rel="alternate" hreflang="fr" href="../FLAIR1/flair_1_fr.html">
+<link rel="icon" href="../assets/mark.svg">
+<link rel="preload" href="../assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/discover.css">
+<script defer src="../assets/site.js"></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 21V3m-8 8 8-8 8 8"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2c-6 6-6 14 0 20 6-6 6-14 0-20Z"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+<symbol id="i-quote" viewBox="0 0 24 24"><path d="M3 17h7V9H6l2-4H5L3 9ZM14 17h7V9h-4l2-4h-3l-2 4Z"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M2 7 12 2l10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M15 3 9 21"/></symbol>
+<symbol id="i-compare" viewBox="0 0 24 24"><path d="M9 4H3v16h6zm6 0v16h6V4ZM12 2v20"/></symbol>
+<symbol id="i-cross" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+<symbol id="i-split" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M3 15v6h18v-6M12 2v13m-5-5 5 5 5-5"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6m-6 5h6"/></symbol>
+<symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2 2 7v10l10 5 10-5V7ZM2 7l10 5 10-5M12 12v10"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 17l5-5 4 4 4-6 5 6M10 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0"/></symbol>
+<symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.66 22.61c.58.1.8-.25.8-.56v-2.17c-3.25.71-3.93-1.37-3.93-1.37-.52-1.35-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.77 2.71 1.26 3.38.96.1-.76.4-1.27.74-1.56-2.59-.3-5.31-1.3-5.31-5.78 0-1.27.45-2.32 1.2-3.13-.12-.3-.52-1.49.12-3.1 0 0 .99-.32 3.21 1.19a11 11 0 0 1 5.84 0c2.22-1.51 3.21-1.19 3.21-1.19.64 1.61.24 2.8.12 3.1.75.81 1.2 1.86 1.2 3.13 0 4.49-2.73 5.48-5.33 5.77.42.36.79 1.07.79 2.16v3.2c0 .31.21.67.81.56A11.6 11.6 0 0 0 12 .7"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+</svg><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="identity" href="../index.html" aria-label="IGN FLAIR"><img src="../assets/ign.png" width="60" height="40" alt="IGN"><svg class="wordmark" aria-hidden="true" viewBox="0 0 354 82" fill="currentColor">
+  <path d="M1 1h61v16H20v17h37v16H20v31H1zM74 1h19v63h36v17H74z"/>
+  <path fill="var(--flair-blue)" d="M137 81 171 1h18l34 80-43-24zm43-54-9 22 9-5 9 5z" fill-rule="evenodd"/>
+  <path fill="var(--flair-blue)" d="M233 1h19v80h-19z"/>
+  <path d="M270 1h42c19 0 31 10 31 27 0 12-6 21-16 25l23 28h-24l-20-25h-17v25h-19zm19 16v23h21q14 0 14-12 0-11-14-11z" fill-rule="evenodd"/>
+</svg></a>
+<nav id="menu" aria-label="Main navigation">
+<a href="../index.html#top" >Home</a>
+<details class="dropdown">
+<summary aria-current=page>Datasets <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chev"/></svg></summary>
+<div><a href="../index.html#datasets">All datasets</a>
+<a href="../FLAIR-HUB/flairhub.html">FLAIR-HUB <small>2026</small></a><a href="../FLAIR2/flair_2.html">FLAIR #2 <small>2023</small></a><a href="../FLAIR1/flair_1.html">FLAIR #1 <small>2022</small></a><a href="../index.html#coverage">Compare layers <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-layers"/></svg></a>
+<a href="../FLAIR-HUB/extensions.html">Extensions FLAIR-HUB <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-right"/></svg></a>
+</div>
+</details>
+<a href="../index.html#models">Models &amp; code</a>
+<a href="../index.html#papers">Publications</a>
+<a href="../index.html#about">About</a>
+</nav>
+<div class="tools">
+<details class="dropdown lang"><summary><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-globe"/></svg> EN <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chev"/></svg></summary>
+<div><a href="../FLAIR1/flair_1_fr.html" lang="fr">Français</a></div>
+</details>
+<button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Menu"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-menu"/></svg></button>
+</div>
+</div></header>
+<main id="main">
+<section class="detail-cover">
+<img alt="" src="../assets/maps/FLAIR-1.webp">
+<div class="wrap">
+<a href="../index.html#datasets"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-left"/></svg> Datasets</a>
+<h1>FLAIR #1</h1>
+<p>Segmenting aerial imagery and generalising to new regions.</p>
+<div class="actions">
+<a href="#LINKS" class="btn primary"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-download"/></svg> Download</a>
+<a href="https://github.com/IGNF/FLAIR-1" class="btn glass" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg> Code</a>
+<a href="https://arxiv.org/abs/2211.12979" class="btn glass" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-file"/></svg> Article <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a>
+</div></div></section>
+<div class="wrap">
+<dl id="FIGURES" class="numbers">
+<div><dt>Area covered</dt><dd>812 km²</dd></div><div><dt>512 × 512 px patches</dt><dd>77,412</dd></div><div><dt>Domains</dt><dd>50</dd></div><div><dt>Label resolution</dt><dd>20 cm</dd></div></dl>
+<div class="docs">
+<aside>
+<a href="#overview">Overview</a>
+<a href="#LINKS">Downloads</a>
+<a href="#MODALITIES">Modalities</a>
+<a href="#SUPERVISION">Labels</a>
+<a href="#ARCHI">Baseline model</a>
+<a href="#FLAIRs">Challenge results</a>
+<a href="#citation">Citation</a>
+</aside>
+<div>
+<section id="overview">
+<h2>Overview</h2>
+<p>How well can a model recognise land cover in a new region? IGN’s first challenge holds out 15,700 patches across ten domains for testing. Seasons, acquisition conditions and class frequencies differ from the training set.</p>
+</section>
+<section id="LINKS">
+<h2>Downloads</h2>
+<div class="downloads">
+<a href="https://storage.gra.cloud.ovh.net/v1/AUTH_366279ce616242ebb14161b7991a8461/defi-ia/flair_data_1/flair_1_toy_dataset.zip" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-download"/></svg> Sample <span>ZIP · 226 MB</span></a>
+<a href="https://huggingface.co/datasets/IGNF/FLAIR-1-2" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-layers"/></svg> Full dataset <span>Hugging Face <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></span></a>
+</div>
+<details class="more"><summary>Download by data type (6) <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chev"/></svg></summary>
+<div class="downloads"><a href="https://storage.gra.cloud.ovh.net/v1/AUTH_366279ce616242ebb14161b7991a8461/defi-ia/flair_data_1/flair_aerial_train.zip" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-download"/></svg> Aerial · train <span>ZIP · 54.5 GB</span></a>
+<a href="https://storage.gra.cloud.ovh.net/v1/AUTH_366279ce616242ebb14161b7991a8461/defi-ia/flair_data_1/flair_1_aerial_test.zip" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-download"/></svg> Aerial · test <span>ZIP · 14.5 GB</span></a>
+<a href="https://storage.gra.cloud.ovh.net/v1/AUTH_366279ce616242ebb14161b7991a8461/defi-ia/flair_data_1/flair_labels_train.zip" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-download"/></svg> Labels · train <span>ZIP · 509 MB</span></a>
+<a href="https://storage.gra.cloud.ovh.net/v1/AUTH_366279ce616242ebb14161b7991a8461/defi-ia/flair_data_1/flair_1_labels_test.zip" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-download"/></svg> Labels · test <span>ZIP · 130 MB</span></a>
+<a href="https://storage.gra.cloud.ovh.net/v1/AUTH_366279ce616242ebb14161b7991a8461/defi-ia/flair_data_1/flair-1_metadata_aerial.zip" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-download"/></svg> Aerial metadata <span>ZIP · 1.1 MB</span></a>
+<a href="https://storage.gra.cloud.ovh.net/v1/AUTH_366279ce616242ebb14161b7991a8461/defi-ia/flair_data_1/flair_1_shapes.gpkg" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-download"/></svg> Area boundaries <span>GPKG · 401 kB</span></a>
+</div></details>
+</section>
+<section id="MODALITIES">
+<h2>Modalities</h2>
+<p>Each 102.4 m square patch combines four BD ORTHO bands (red, green, blue and near infrared) with elevation from RGE ALTI.</p>
+<figure><img width="2400" height="1263" src="../assets/maps/ariege-rgb.webp" alt="Aerial view in Ariège"><img width="2400" height="1263" src="../assets/maps/ariege-mask.webp" alt="Aligned annotations"></figure>
+</section>
+<section id="SUPERVISION"><h2>Labels</h2>
+<p>Experts identified 19 classes by photo interpretation. The challenge groups them into 13 classes to limit the impact of class imbalance. Colours below match the site’s comparison tool.</p>
+<details class="more"><summary>Class frequencies <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chev"/></svg></summary>
+<div class="scroll"><table><thead><tr><th>ID</th><th>Class</th><th>Train (%)</th><th>Test (%)</th></tr></thead><tbody>
+<tr><td>1</td><td><i style="background:#ce7079"></i>Building</td><td>8.14</td><td>8.6</td></tr><tr><td>2</td><td><i style="background:#987752"></i>Pervious surface</td><td>8.25</td><td>7.34</td></tr><tr><td>3</td><td><i style="background:#a6aab7"></i>Impervious surface</td><td>13.72</td><td>14.98</td></tr><tr><td>4</td><td><i style="background:#bbb096"></i>Bare soil</td><td>3.47</td><td>4.36</td></tr><tr><td>5</td><td><i style="background:#3375a1"></i>Water</td><td>4.88</td><td>5.98</td></tr><tr><td>6</td><td><i style="background:#126421"></i>Conifers</td><td>2.74</td><td>2.39</td></tr><tr><td>7</td><td><i style="background:#4c9129"></i>Deciduous trees</td><td>15.38</td><td>13.91</td></tr><tr><td>8</td><td><i style="background:#b5c335"></i>Brushwood</td><td>6.95</td><td>6.91</td></tr><tr><td>9</td><td><i style="background:#b08290"></i>Vineyard</td><td>3.13</td><td>3.87</td></tr><tr><td>10</td><td><i style="background:#8cd76a"></i>Herbaceous vegetation</td><td>17.84</td><td>22.17</td></tr><tr><td>11</td><td><i style="background:#decf55"></i>Crops</td><td>10.98</td><td>6.95</td></tr><tr><td>12</td><td><i style="background:#d0a349"></i>Ploughed land</td><td>3.88</td><td>2.25</td></tr><tr><td>13</td><td><i style="background:#62d0ff"></i>Pool</td><td>0.03</td><td>0.04</td></tr><tr><td>14</td><td><i style="background:#e9effe"></i>Snow</td><td>0.15</td><td>-</td></tr><tr><td>15</td><td><i style="background:#e48e4d"></i>Clear cut</td><td>0.15</td><td>0.01</td></tr><tr><td>16</td><td><i style="background:#222222"></i>Mixed</td><td>0.05</td><td>-</td></tr><tr><td>17</td><td><i style="background:#222222"></i>Woody plants</td><td>0.01</td><td>0.03</td></tr><tr><td>18</td><td><i style="background:#b9e2d4"></i>Greenhouse</td><td>0.12</td><td>0.2</td></tr><tr><td>19</td><td><i style="background:#222222"></i>Undefined</td><td>0.14</td><td>-</td></tr></tbody></table></div></details>
+</section>
+<section id="ARCHI">
+<h2>U-Net</h2>
+<p>The U-Net baseline uses a pretrained ResNet34 encoder. Patch metadata can be included to account for acquisition conditions.</p>
+<div class="links"><a href="https://github.com/IGNF/FLAIR-1" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg></a><a href="../index.html#model-FLAIR-1"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-cube"/></svg> Models and weights</a></div>
+</section>
+<section id="FLAIRs">
+<h2>FLAIR #1 challenge results</h2>
+<h3>Test set podium</h3>
+<ol><li>businiao · 0.65920</li><li>Breizhchess · 0.65600</li><li>wangzhiyu918 · 0.64930</li></ol>
+<div class="links"><a href="https://codalab.lisn.upsaclay.fr/competitions/8769" target="_blank" rel="noopener">CodaLab · closed challenge <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a></div>
+<p>21 November 2022 to 21 March 2023, supported by <a href="https://www.sfpt.fr/" target="_blank" rel="noopener">SFPT <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a>.</p>
+</section>
+<section id="citation"><h2>Citation</h2>
+<p>A. Garioud, S. Peillet, E. Bookjans, S. Giordano, B. Wattrelos (2022). <a href="https://arxiv.org/abs/2211.12979" target="_blank" rel="noopener">FLAIR #1: Semantic segmentation and domain adaptation dataset <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a>. arXiv.</p>
+<details class="citation"><summary><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-quote"/></svg> BibTeX <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chev"/></svg></summary>
+<div><button data-copy><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-copy"/></svg> <span>Copy</span></button><pre>@article{ign2022flair1,
+  doi = {10.13140/RG.2.2.30183.73128/1},
+  url = {https://arxiv.org/pdf/2211.12979.pdf},
+  author = {Garioud, Anatol and Peillet, Stéphane and Bookjans, Eva and Giordano, Sébastien and Wattrelos, Boris},
+  title = {FLAIR #1: semantic segmentation and domain adaptation dataset},
+  publisher = {arXiv},
+  year = {2022}
+}</pre></div></details><div class="links"><a href="../index.html#papers">All publications <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-right"/></svg></a></div></section>
+</div></div></div>
+</main>
+<footer id="about">
+<div class="wrap">
+<div><a class="identity" href="../index.html" aria-label="FLAIR"><svg class="wordmark" aria-hidden="true" viewBox="0 0 354 82" fill="currentColor">
+  <path d="M1 1h61v16H20v17h37v16H20v31H1zM74 1h19v63h36v17H74z"/>
+  <path fill="var(--flair-blue)" d="M137 81 171 1h18l34 80-43-24zm43-54-9 22 9-5 9 5z" fill-rule="evenodd"/>
+  <path fill="var(--flair-blue)" d="M233 1h19v80h-19z"/>
+  <path d="M270 1h42c19 0 31 10 31 27 0 12-6 21-16 25l23 28h-24l-20-25h-17v25h-19zm19 16v23h21q14 0 14-12 0-11-14-11z" fill-rule="evenodd"/>
+</svg></a>
+<p>A project of the French National Institute of Geographic and Forest Information.</p>
+<a href="https://www.ign.fr/" target="_blank" rel="noopener">IGN France <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a></div>
+<div><h3>Licence and attribution</h3>
+<p>Data © IGN, released under the <a href="https://www.etalab.gouv.fr/wp-content/uploads/2018/11/open-licence.pdf" target="_blank" rel="noopener">Open Licence 2.0 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a>. Please cite the paper for the dataset you use.</p></div>
+<div><h3>Contact</h3><a href="mailto:flair@ign.fr">flair@ign.fr <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a></div>
+<a class="circle" href="#top" aria-label="Back to top"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-up"/></svg></a>
+</div>
+</footer>
+</body></html>

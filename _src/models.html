@@ -1,0 +1,30 @@
+{% macro weights(slug,label) %}
+<a class="weights" href="{{hf}}{{slug}}" target="_blank" rel="noopener"><img src="{{base}}assets/huggingface.svg" alt="Hugging Face" width="23" height="21"> {{label}} {{icon('out')}}</a>
+{% endmacro %}
+<section class="tint" id="models"><div class="wrap block">
+<div class="section-head"><h2>{{t('Modèles & code','Models & code')}}</h2>{{ext(hf+'flair-models',t('Tous les modèles','All models'))}}</div>
+<div class="model-list">
+{% for d,tag,description in [
+(hub,'Multimodal',t('Pour vos nouveaux projets, FLAIR-HUB réunit les deux défis et étend la couverture à 2 528 km² avec six modalités.', 'Start new projects with FLAIR-HUB. It combines both challenges and extends coverage to 2,528 km² across six modalities.')),
+(two,t('Multitemporel','Multitemporal'),t('Combiner les images aériennes avec une année de séries temporelles Sentinel-2.', 'Combine aerial imagery with a year of Sentinel-2 observations.')),
+(one,t('Aérien','Aerial'),t('Segmenter les images aériennes à très haute résolution pour identifier l’occupation du sol.', 'Segment very high resolution aerial images to identify land cover.'))] %}
+{% if d==two %}<div class="legacy-line">{{t('Archives des défis · Maintenance terminée','Challenge archives · No longer maintained')}}</div>{% endif %}
+<article class="model-row {{'current' if d==hub else 'legacy'}}" id="model-{{d.code}}" aria-labelledby="name-{{d.code}}">
+<img class="prediction" src="{{base}}assets/{{d.code}}.png" alt="" loading="lazy">
+<div class="model-copy">
+<h3 id="name-{{d.code}}"><a href="{{url(d.path)}}">{{d.name}} {{icon('right')}}</a></h3>
+<div class="model-kicker">{% if d==hub %}<b>{{t('Maintenu','Maintained')}}</b>{% endif %}{{'FLAIR-' if d==hub}}{{d.model}} · {{tag}}</div>
+<p>{{description}}</p>
+</div>
+<div class="model-actions">
+<a class="repo" href="https://github.com/IGNF/{{d.code}}" target="_blank" rel="noopener">{{icon('github')}} GitHub {{icon('out')}}</a>
+{% if d==hub %}
+{{weights('flair-hub-models-land-cover-lc-683ec04c4e19788e64aa032f',t('Occupation du sol','Land cover'))}}
+{{weights('flair-hub-models-crop-type-lpis-683ec0b087e93997f68f8605',t('Cultures','Crop types'))}}
+{% elif d==two %}
+<a class="request" href="mailto:flair@ign.fr?subject=FLAIR%202%20U-T%26T">{{icon('mail')}} {{t('Demander les poids', 'Request weights')}}</a>
+{% else %}
+{{weights('flair1-models-landcover-semantic-segmentation-65bb67415a5dbabc819a95de',t('Modèles préentraînés','Pretrained models'))}}
+{% endif %}
+</div></article>
+{% endfor %}</div></div></section>

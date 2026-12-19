@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% macro chooser(name) %}
+<label class="area-picker"><span>{{icon('pin')}} {{t('Zone','Area')}}</span>
+<select id="{{name}}-area">
+{% for r in regions %}
+<option value="{{r.id}}" data-count="{{num(r.count)}}" data-date="{{r.date}}" data-archive="{{r.archive}}">{{[t('Urbain','Urban'),t('Périurbain','Suburban'),t('Agricole','Agricultural')][loop.index0]}} · {{r.id}}</option>
+{% endfor %}
+</select></label>
+{% endmacro %}
+{% block content %}
+<section class="wrap regions" id="extensions">
+<a class="region-back" href="{{url('flairhub')}}">{{icon('left')}} {{t('Retour à FLAIR-HUB','Back to FLAIR-HUB')}}</a>
+<div class="roi-heading">
+<div><div class="over">FLAIR-HUB</div><h1>Extensions</h1>
+<p>{{t('Des données complémentaires à associer aux dalles de FLAIR-HUB grâce à leurs identifiants géographiques.', 'Additional datasets that match FLAIR-HUB patches through shared geographic identifiers.')}}</p></div>
+<div class="region-jumps"><a href="#malibu">MALiBU3D {{icon('down')}}</a><a href="#sentinel">Sentinel-2 L3A {{icon('down')}}</a></div>
+</div>
+
+<article class="extension-row" id="malibu">
+<div class="dataset-intro">
+<div class="over">{{t('Extension externe · LiDAR HD','External extension · LiDAR HD')}}</div>
+<h2>MALiBU3D</h2>
+<p>{{t('MALiBU3D associe les nuages de points du programme LiDAR HD aux dalles FLAIR-HUB couvertes par les vols. La couleur de chaque point vient de la photographie aérienne.', 'MALiBU3D matches LiDAR HD point clouds to FLAIR-HUB patches covered by the surveys. Aerial photographs supply the colour of each point.')}}</p>
+<p>{{t('Les annotations décrivent l’occupation du sol, la forêt, les habitats naturels, les routes et la hauteur au-dessus du sol. Le catalogue indique les données disponibles pour chaque dalle.', 'Labels describe land cover, forest cover, natural habitats, roads and height above ground. The catalogue lists available data for each patch.')}}</p>
+<div class="roi-links">
+{{ext('https://huggingface.co/datasets/LouisGeist/MALiBU3D','Hugging Face')}}
+{{ext('https://louisgeist.github.io/malibu/',t('Projet','Project'))}}
+{{ext('https://huggingface.co/datasets/LouisGeist/MALiBU3D/blob/main/tiles.csv',t('Catalogue','Catalogue'))}}
+</div>
+</div>
+<div class="example">
+<div id="cloud-slot">
+<div class="cloud-view">
+<div class="view-head">
+{{chooser('cloud')}}
+<button class="enlarge" aria-label="{{t('Agrandir la vue','Expand view')}}" title="{{t('Agrandir la vue','Expand view')}}">{{icon('expand')}}</button>
+</div>
+<div class="modes" role="group" aria-label="{{t('Affichage du nuage','Point cloud display')}}">
+{% for key,label in [('rgb',t('RVB','RGB')),('strength',t('Intensité','Intensity')),('segment',t('Occupation du sol','Land cover')),('forest',t('Forêt','Forest')),('habitat',t('Habitats','Habitats')),('roads',t('Routes','Roads')),('height',t('Hauteur','Height'))] %}
+<button data-mode="{{key}}" aria-pressed="{{'true' if loop.first else 'false'}}">{{label}}</button>
+{% endfor %}
+</div>
+<div class="eco" hidden><label>{{t('Axe écologique','Ecological axis')}} <select id="axis">
+{% for key,label in [('habitat',t('Type d’habitat','Habitat type')),('moisture',t('Humidité','Moisture')),('soil',t('Chimie du sol','Soil chemistry')),('climate',t('Domaine bioclimatique','Bioclimatic zone'))] %}
+<option value="{{key}}">{{label}}</option>
+{% endfor %}</select></label></div>
+<div class="cloud">
+<canvas width="1000" height="640" tabindex="0" aria-label="{{t('Nuage de points 3D. Utilisez + et − pour zoomer et les flèches pour déplacer la vue.', '3D point cloud. Use + and − to zoom and the arrow keys to pan.')}}"></canvas>
+<div class="cloud-info" aria-live="polite"></div>
+<div class="magnify">
+<button data-zoom="in" aria-label="{{t('Zoom avant','Zoom in')}}">+</button>
+<output class="magnification">1×</output>
+<button data-zoom="out" aria-label="{{t('Zoom arrière','Zoom out')}}">−</button>
+<button data-zoom="reset" title="{{t('Réinitialiser la vue','Reset view')}}" aria-label="{{t('Réinitialiser la vue','Reset view')}}">↺</button>
+</div>
+<button class="topview" aria-pressed="false">{{t('Vue du dessus','Top view')}}</button>
+</div>
+<div class="camera">
+<label class="turn">{{t('Rotation','Rotation')}} <input type="range" min="-180" max="180" value="-25" step="1"><output>−25°</output></label>
+<span id="drag-hint"></span>
+</div>
+<div class="layer-key">
+{% set translations = {
+'segment':['Bâtiment','Serre','Surface imperméable','Autre sol','Végétation herbacée','Vigne','Broussailles','Infrastructure','Piscine','Eau','Feuillus','Conifères','Pont','Sol agricole','Sol sous végétation','Sans donnée'],
+'forest':['Hors forêt','Forêt','Sans donnée'],'habitat':['Ouvert','Forêt','Minéral','Aquatique','Sans donnée'],
+'moisture':['Humide','Mésique','Sec','Sans donnée'],'soil':['Acide','Alcalin','Sans donnée'],
+'climate':['Tempéré','Méditerranéen','Alpin','Sans donnée']} %}
+{% for key,pal in palettes.items() %}
+<div data-legend="{{key}}" hidden>{% for color in pal.colors %}<span data-code="{{loop.index0}}"><i style="background:{{color}}"></i>{{t(translations[key][loop.index0],pal.names[loop.index0])}}</span>{% endfor %}</div>
+{% endfor %}
+<div data-legend="roads" hidden><span><i style="background:#ffe486"></i>{{t('Tronçons routiers','Road segments')}}</span><span><i style="background:#ff8755"></i>{{t('Nœuds du graphe','Graph nodes')}}</span></div>
+<div data-legend="height" hidden>0 m <i class="ramp"></i> ≥ {{t('25,4 m','25.4 m')}} <span><i style="background:#c4c4c4"></i>{{t('Sans donnée','No data')}}</span></div>
+<div data-legend="strength" hidden>{{t('Faible','Low')}} <i class="ramp grey"></i> {{t('Forte','High')}}</div>
+</div>
+</div></div>
+<div class="view-foot"><span class="cloud-meta"></span><a id="lidar-archive" href="https://huggingface.co/datasets/LouisGeist/MALiBU3D/blob/main/{{regions[0].archive}}">{{t('Archive de la zone','Area archive')}} {{icon('out')}}</a></div>
+</div>
+</article>
+
+<article class="extension-row" id="sentinel">
+<div class="dataset-intro">
+<div class="over">{{t('Complément IGN · Séries temporelles','IGN add-on · Time series')}}</div>
+<h2>Sentinel-2 L3A</h2>
+<p>{{t('Les synthèses mensuelles de réflectance regroupent plusieurs observations Sentinel-2 pour limiter l’effet des nuages. Elles complètent les acquisitions individuelles de FLAIR-HUB.', 'Monthly reflectance composites combine several Sentinel-2 observations to reduce cloud effects. They complement the individual acquisitions in FLAIR-HUB.')}}</p>
+<p>{{t('Parcourez la série pour suivre les changements saisonniers de la végétation et des cultures. Chaque zone est une mosaïque de 50 × 50 pixels affichée en couleurs naturelles.', 'Browse the series to follow seasonal changes in vegetation and crops. Each area is a 50 × 50 pixel mosaic displayed in natural colours.')}}</p>
+<div class="roi-links">
+{{ext(hub.hf+'/tree/main/data',t('Tous les domaines','All domains'))}}
+{{ext(hub.hf+'/blob/main/data/D033-2018_SENTINEL2-3A_TS.zip', t('Série du domaine','Domain series'))}}
+{{ext(hub.hf+'/blob/main/data/D033-2018_SENTINEL2-3A_MSK-SC.zip',t('Masques','Masks'))}}
+</div>
+</div>
+<div class="example sat-view">
+<div class="view-head">{{chooser('sat')}}</div>
+<div class="sat-grid">
+<div class="satellite"><div class="frame" role="img"></div>
+<span class="stamp"></span>
+<span class="roi-scale">{{t('102,4 m','102.4 m')}}</span>
+</div>
+<div class="timeline" role="group" aria-label="{{t('Synthèses mensuelles','Monthly composites')}}">
+{% for n in range(12) %}<button style="--step:{{n}}" aria-label="{{t('Synthèse','Composite')}} {{n+1}}"><i></i>{{'%02d'|format(n+1)}}</button>{% endfor %}
+</div>
+</div>
+<div class="view-foot">{{t('Gironde · 12 synthèses mensuelles · 25 dalles · 512 × 512 m','Gironde · 12 monthly composites · 25 patches · 512 × 512 m')}}</div>
+</div>
+</article>
+<dialog id="large-cloud" aria-label="MALiBU3D"></dialog>
+</section>
+{% endblock %}

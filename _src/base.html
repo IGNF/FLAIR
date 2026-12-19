@@ -1,0 +1,82 @@
+{% macro icon(name) -%}
+<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-{{name}}"/></svg>
+{%- endmacro %}
+{% macro logo() -%}
+<svg class="wordmark" aria-hidden="true" viewBox="0 0 354 82" fill="currentColor">
+  <path d="M1 1h61v16H20v17h37v16H20v31H1zM74 1h19v63h36v17H74z"/>
+  <path fill="var(--flair-blue)" d="M137 81 171 1h18l34 80-43-24zm43-54-9 22 9-5 9 5z" fill-rule="evenodd"/>
+  <path fill="var(--flair-blue)" d="M233 1h19v80h-19z"/>
+  <path d="M270 1h42c19 0 31 10 31 27 0 12-6 21-16 25l23 28h-24l-20-25h-17v25h-19zm19 16v23h21q14 0 14-12 0-11-14-11z" fill-rule="evenodd"/>
+</svg>
+{%- endmacro %}
+{% macro ext(link, label, symbol='out') -%}
+<a href="{{link}}" target="_blank" rel="noopener">{{label}} {{icon(symbol)}}</a>
+{%- endmacro %}
+{% macro citation(d) -%}
+<details class="citation"><summary>{{icon('quote')}} BibTeX {{icon('chev')}}</summary>
+<div><button data-copy>{{icon('copy')}} <span>{{t('Copier','Copy')}}</span></button><pre>{{d.bib}}</pre></div></details>
+{%- endmacro %}
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{"Extensions · " if kind == "extensions"}}{{page.name if page else 'FLAIR'}} · {{t('Observation de la Terre','Earth observation')}} · IGN</title>
+<meta name="description" content="{{page.title if page else t('Jeux de données, modèles et publications de l’IGN pour cartographier l’occupation du sol par intelligence artificielle.', 'IGN datasets, models and publications for mapping land cover with artificial intelligence.')}}">
+<link rel="alternate" hreflang="{{t('en','fr')}}" href="{{alternate}}">
+<link rel="icon" href="{{base}}assets/mark.svg">
+<link rel="preload" href="{{base}}assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{base}}assets/site.css">
+{% if not page %}<link rel="stylesheet" href="{{base}}assets/models.css">{% endif %}
+<link rel="stylesheet" href="{{base}}assets/discover.css">
+<script defer src="{{base}}assets/site.js"></script>
+{% if not page %}
+<script defer src="assets/coverage.js"></script>
+<script defer src="assets/tiles/layers.js"></script>
+<script defer src="assets/explore.js"></script>
+{% elif kind=='extensions' %}
+<link rel="stylesheet" href="../assets/regions.css">
+<script defer src="../assets/extensions.js"></script>
+{% endif %}
+</head>
+<body id="top">
+{% include 'icons.html' %}
+<a class="skip" href="#main">{{t('Aller au contenu','Skip to content')}}</a>
+<header><div class="wrap bar">
+<a class="identity" href="{{home}}" aria-label="IGN FLAIR"><img src="{{base}}assets/ign.png" width="60" height="40" alt="IGN">{{logo()}}</a>
+<nav id="menu" aria-label="{{t('Navigation principale','Main navigation')}}">
+<a href="{{home}}#top" {{'aria-current=page' if not page}}>{{t('Accueil','Home')}}</a>
+<details class="dropdown">
+<summary {{'aria-current=page' if page}}>{{t('Jeux de données','Datasets')}} {{icon('chev')}}</summary>
+<div><a href="{{home}}#datasets">{{t('Tous les jeux','All datasets')}}</a>
+{% for d in datasets %}<a href="{{base}}{{url(d.path)}}">{{d.name}} <small>{{d.year}}</small></a>{% endfor %}
+<a href="{{home}}#coverage">{{t('Comparateur','Compare layers')}} {{icon('layers')}}</a>
+<a href="{{base}}{{url('FLAIR-HUB/extensions')}}">Extensions FLAIR-HUB {{icon('right')}}</a>
+</div>
+</details>
+<a href="{{home}}#models">{{t('Modèles & code','Models & code')}}</a>
+<a href="{{home}}#papers">Publications</a>
+<a href="{{home}}#about">{{t('À propos','About')}}</a>
+</nav>
+<div class="tools">
+<details class="dropdown lang"><summary>{{icon('globe')}} {{lang|upper}} {{icon('chev')}}</summary>
+<div><a href="{{alternate}}" lang="{{t('en','fr')}}">{{t('English','Français')}}</a></div>
+</details>
+<button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Menu">{{icon('menu')}}</button>
+</div>
+</div></header>
+<main id="main">
+{% block content %}{% endblock %}
+</main>
+<footer id="about">
+<div class="wrap">
+<div><a class="identity" href="{{home}}" aria-label="FLAIR">{{logo()}}</a>
+<p>{{t('Un projet de l’Institut national de l’information géographique et forestière.', 'A project of the French National Institute of Geographic and Forest Information.')}}</p>
+{{ext('https://www.ign.fr/', 'IGN France')}}</div>
+<div><h3>{{t('Licence et attribution','Licence and attribution')}}</h3>
+<p>{{t('Données © IGN, sous','Data © IGN, released under the')}} {{ext('https://www.etalab.gouv.fr/wp-content/uploads/2018/11/open-licence.pdf',t('Licence Ouverte 2.0','Open Licence 2.0'))}}. {{t('Citez l’article associé au jeu utilisé.','Please cite the paper for the dataset you use.')}}</p></div>
+<div><h3>Contact</h3><a href="mailto:flair@ign.fr">flair@ign.fr {{icon('out')}}</a></div>
+<a class="circle" href="#top" aria-label="{{t('Haut de page','Back to top')}}">{{icon('up')}}</a>
+</div>
+</footer>
+</body></html>

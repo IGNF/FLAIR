@@ -1,0 +1,5 @@
+<section class="facts"><div class="wrap">
+<a href="{{url(hub.path)}}"><span class="over">FLAIR-HUB {{icon('out')}}</span>{{t('En chiffres','At a glance')}}</a>
+{% for stat,unit in [(num(hub.patches),t('dalles annotées','labelled patches')),(num(hub.area)+' km²',t('de couverture','covered')),(num(2822),t('zones d’intérêt','regions of interest')),('20 cm',t('de résolution aérienne','aerial resolution'))] %}
+<div><strong>{{stat}}</strong>{{unit}}</div>
+{% endfor %}</div></section>
