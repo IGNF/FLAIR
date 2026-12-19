@@ -17,13 +17,14 @@
 <p>{{description}}</p>
 </div>
 <div class="model-actions">
+{% if d==hub %}<a class="find-model" href="{{url('FLAIR-HUB/models')}}">{{icon('cube')}} {{t('Explorer les modèles','Explore models')}} {{icon('right')}}</a>{% endif %}
 <a class="repo" href="https://github.com/IGNF/{{d.code}}" target="_blank" rel="noopener">{{icon('github')}} GitHub {{icon('out')}}</a>
 {% if d==hub %}
 {{weights('flair-hub-models-land-cover-lc-683ec04c4e19788e64aa032f',t('Occupation du sol','Land cover'))}}
 {{weights('flair-hub-models-crop-type-lpis-683ec0b087e93997f68f8605',t('Cultures','Crop types'))}}
 {% elif d==two %}
 <a class="request" href="mailto:flair@ign.fr?subject=FLAIR%202%20U-T%26T">{{icon('mail')}} {{t('Demander les poids', 'Request weights')}}</a>
-{% else %}
+{% elif d==one %}
 {{weights('flair1-models-landcover-semantic-segmentation-65bb67415a5dbabc819a95de',t('Modèles préentraînés','Pretrained models'))}}
 {% endif %}
 </div></article>

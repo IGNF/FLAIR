@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+{% block content %}
+{% set inputs = {
+'rgb': (t('Aérien RVB','Aerial RGB'), t('Rouge, vert, bleu','Red, green, blue'), t('RVB','RGB'), '6-rgb.webp'),
+'ir': (t('Aérien IR','Aerial IR'), t('PIR, rouge, vert','NIR, red, green'), t('Aérien IR','Aerial IR'), '6-ir.webp'),
+'dem': (t('Élévation','Elevation'), t('MNS et MNT','DSM and DTM'), t('Élévation','Elevation'), '155 207 160 79'),
+'spot': ('SPOT 6/7', t('PIR, rouge, vert','NIR, red, green'), 'SPOT', '101 571 160 72'),
+'s2': ('Sentinel-2', t('Série · 10 bandes','Series · 10 bands'), 'S2', '153 681 160 91'),
+'s1': ('Sentinel-1', t('Radar · VV et VH','Radar · VV and VH'), 'S1', '215 811 160 156')
+} %}
+{% set tasks = [('lc',t('Occupation du sol','Land cover'),'CoSIA'),('lpis',t('Cultures','Crop types'),t('RPG','LPIS'))] %}
+<section class="wrap finder" id="model-explorer">
+<a class="to-hub" href="{{url('flairhub')}}">{{icon('left')}} FLAIR-HUB</a>
+<div class="finder-head">
+<h1>Model Explorer</h1>
+<div class="task-switch" role="group" aria-label="{{t('Tâche','Task')}}">
+{% for key,label,source in tasks %}
+<button type="button" data-task="{{key}}" aria-pressed="{{'true' if loop.first else 'false'}}">
+<svg class="icon" aria-hidden="true" viewBox="0 0 24 24">{% if loop.first %}<path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2ZM9 3v16m6-14v16M3 13l6-3 6 3 6-3"/>{% else %}<path d="M12 22V10m0 1q-6-5 0-10 6 5 0 10Zm0 4Q4 15 4 7q8 0 8 8Zm0 0q8 0 8-8-8 0-8 8Zm0 6q-8 0-8-6 8 0 8 6Zm0 0q8 0 8-6-8 0-8 6Z"/>{% endif %}</svg>
+{{label}} <span>{{source}}</span></button>
+{% endfor %}
+</div></div>
+<p class="finder-lead">{{t('Sélectionnez vos données pour trouver les modèles préentraînés compatibles.', 'Select the data you have to find compatible pretrained models.')}}</p>
+<div class="filter-head">
+<h2 id="inputs-heading">{{t('Données disponibles','Available data')}}</h2>
+<button class="reset-filter" disabled>{{t('Tout effacer','Clear all')}} {{icon('cross')}}</button>
+</div>
+<div class="sensors" role="group" aria-labelledby="inputs-heading">
+{% for key,(title,note,short,image) in inputs.items() %}
+<button class="sensor" data-sensor="{{key}}" aria-pressed="false">
+<span class="sensor-pic" aria-hidden="true">
+{% if image.endswith('.webp') %}
+<img src="../assets/tiles/{{image}}" alt="">
+{% else %}
+<svg viewBox="{{image}}" preserveAspectRatio="xMidYMid slice"><image href="../img/FLAIR-HUB_overview_dark.png" width="1489" height="1037"/></svg>
+{% endif %}
+</span>
+<span class="selection-mark" aria-hidden="true"><svg viewBox="0 0 20 20" class="icon"><path d="M4 10h12M10 4v12"/><path d="m4 10 4 4 8-9"/></svg></span>
+<strong>{{title}}</strong><small>{{note}}</small>
+</button>
+{% endfor %}
+</div>
+<div class="match-options">
+<label class="exact"><input type="checkbox" id="exact" aria-describedby="match-help"><span aria-hidden="true"></span>{{t('Combinaison exacte','Exact match')}}</label>
+<a class="to-results" href="#results"><span></span>{{icon('down')}}</a>
+<p id="match-help"></p>
+</div>
+<div class="results-head" id="results">
+<h2 aria-live="polite" aria-atomic="true" id="result-count" tabindex="-1">{{hub.catalog|length}} {{t('modèles','models')}}</h2>
+<label>{{t('Trier par','Sort by')}}<select id="sort">
+<option value="score">{{t('mIoU décroissante','Highest mIoU')}}</option>
+<option value="params">{{t('Moins de paramètres','Fewest parameters')}}</option>
+<option value="name">{{t('Nom du modèle','Model name')}}</option>
+</select></label>
+</div>
+<p class="score-context" id="score-context">{{t('mIoU sur le jeu de test officiel de FLAIR-HUB','mIoU on the official FLAIR-HUB test set')}} (<code>split_1</code> · {{num(50700)}} {{t('dalles','patches')}}).</p>
+<div class="catalog-wrap">
+<table class="catalog" aria-labelledby="result-count" aria-describedby="score-context">
+<thead><tr><th scope="col">{{t('Modèle et architecture','Model and architecture')}}</th><th scope="col">{{t('Entrées requises','Required inputs')}}</th><th scope="col">mIoU</th><th scope="col">{{t('Paramètres','Parameters')}}</th><th scope="col">{{t('Poids','Weights')}}</th></tr></thead>
+<tbody>
+{% for m in hub.catalog|sort(attribute='miou',reverse=true) %}
+{% set model = m.key.split('_')[0] %}
+<tr data-family="{{model.split('-')[0]|lower}}" data-model="{{m.key}}" data-inputs="{{m.inputs|join(' ')}}" data-miou="{{m.miou}}" data-params="{{m.params}}">
+<th scope="row"><strong>{{model}}{{' '+m.key.split('_')[1] if m.key.split('_')|length==3}}</strong>
+<span class="award best" hidden>{{t('Meilleure mIoU','Best mIoU')}}</span>
+<span class="award light" hidden>{{t('Le plus léger','Lightest')}}</span>
+<small>{{m.arch}}</small></th>
+<td><div class="needs">{% for channel in m.inputs %}
+<span data-input="{{channel}}" title="{{inputs[channel][0]}} · {{inputs[channel][1]}}">{{inputs[channel][2]}}</span>
+{% endfor %}</div></td>
+<td class="score"><span class="phone-label">mIoU </span>{{('%.2f'|format(m.miou)).replace('.',t(',','.'))}} %<div aria-hidden="true" style="--score:{{m.miou}}%"></div></td>
+<td class="params"><span class="phone-label">{{t('Paramètres','Parameters')}} </span>{{('%.1f'|format(m.params)).replace('.',t(',','.'))}} M</td>
+<td><a class="checkpoint" href="https://huggingface.co/IGNF/FLAIR-HUB_{{m.key}}" aria-label="Hugging Face · {{m.key}}"><img src="../assets/huggingface.svg" alt="" width="20" height="20">Hugging Face {{icon('out')}}</a></td>
+</tr>
+{% endfor %}
+</tbody></table>
+</div>
+<div class="no-models" hidden>
+{{icon('layers')}}<h3>{{t('Aucun modèle pour cette combinaison','No models for this combination')}}</h3>
+<p></p><button></button></div>
+<div class="catalog-notes">
+<p id="crop-note" hidden>{{t('Pour les cultures, le tableau reprend les scores des poids publiés. Ils peuvent différer de ceux du benchmark qui exclut deux classes.', 'For crop types, the scores of the published weights can differ from the benchmark, which excludes two classes.')}} {{ext('https://huggingface.co/datasets/IGNF/FLAIR-HUB',t('Voir le benchmark','View benchmark'))}}</p>
+<p>{{t('La mIoU et le nombre de paramètres proviennent des fiches des modèles sur Hugging Face. Les scores portent sur la seule partition officielle (split_1, aussi appelée split_flairhub). Comparez les modèles d’une même tâche.','The mIoU scores and parameter counts come from the Hugging Face model cards. Scores refer to the official split only (split_1, also called split_flairhub). Compare scores within the same task.')}}</p>
+<details><summary>{{t('Quelles bandes préparer ?','Which bands do I need?')}} {{icon('chev')}}</summary>
+<p>{{t('Les modèles RVB utilisent les bandes 1, 2 et 3 de la BD ORTHO. Les modèles IR et SPOT utilisent les bandes 4, 1 et 2 (proche infrarouge, rouge et vert). Avec les quatre bandes aériennes, cochez les deux cartes pour voir les deux variantes.', 'RGB models use BD ORTHO bands 1, 2 and 3. IR and SPOT inputs use bands 4, 1 and 2 (near infrared, red and green). If you have all four aerial bands, select both cards to include either variant.')}}</p>
+<p>{{t('L’élévation nécessite les deux canaux MNS et MNT. Sentinel-1 requiert les séries ascendante et descendante en VV et VH. Sentinel-2 utilise les dix bandes des séries temporelles FLAIR-HUB.', 'Elevation requires both DSM and DTM. Sentinel-1 needs both ascending and descending time series in VV and VH. Sentinel-2 uses all ten bands in the FLAIR-HUB time series.')}}</p>
+</details>
+<div class="links"><a href="{{home}}#coverage">{{icon('compare')}} {{t('Comparer les modalités','Compare layers')}}</a>{{ext('https://github.com/IGNF/FLAIR-HUB',t('Code sur GitHub','Code on GitHub'),'github')}}</div>
+</div>
+</section>
+<script type="module">
+const root=document.querySelector('.finder');
+const one=s=>root.querySelector(s), many=s=>[...root.querySelectorAll(s)];
+const tr=(a,b)=>document.documentElement.lang==='fr'?a:b;
+const tasks=many('[data-task]'), sensors=many('[data-sensor]');
+const exact=one('#exact'), order=one('#sort'), clear=one('.reset-filter');
+const rows=many('tr[data-model]'), empty=one('.no-models');
+const url=new URL(location.href), query=url.searchParams;
+let family=query.get('task')==='lpis'?'lpis':'lc';
+const selected=new Set();
+for(const sensor of sensors){
+  if((query.get('inputs')||'').split(',').includes(sensor.dataset.sensor)) selected.add(sensor.dataset.sensor);
+}
+exact.checked=query.get('match')==='exact';
+if([...order.options].some(o=>o.value===query.get('sort'))) order.value=query.get('sort');
+const source=k=>k==='ir' || k==='rgb'?'aerial':k;
+const requirements=row=>row.dataset.inputs.split(' ');
+function syncUrl(){
+  const q=new URLSearchParams();
+  if(family!=='lc')q.set('task',family);
+  if(selected.size)q.set('inputs',[...selected].join(','));
+  if(exact.checked)q.set('match','exact');
+  if(order.value!=='score')q.set('sort',order.value);
+  const target=new URL(location.href);
+  target.search=q.toString();
+  if(location.protocol!=='file:')history.replaceState(null,'',target);
+  document.querySelector('.lang a').search=target.search;
+}
+function render(){
+  tasks.forEach(b=>b.setAttribute('aria-pressed',b.dataset.task===family));
+  sensors.forEach(b=>b.setAttribute('aria-pressed',selected.has(b.dataset.sensor)));
+  clear.disabled=!selected.size;
+  exact.disabled=!selected.size;
+  if(!selected.size)exact.checked=false;
+  const sources=new Set([...selected].map(source));
+  const help=!selected.size?tr('Sans sélection, tous les modèles de la tâche sont visibles.','With no selection, all models for this task are shown.'):
+    exact.checked?tr('Le modèle doit utiliser toutes les sources sélectionnées.','Models must use every selected source.'):
+    tr('Le modèle peut utiliser une partie de vos données.','Models may use a subset of your data.');
+  one('#match-help').textContent=help+(selected.has('rgb')&&selected.has('ir')?tr(' Les deux variantes aériennes sont acceptées.',' Either aerial variant is accepted.'):'');
+  const pool=rows.filter(row=>row.dataset.family===family);
+  const compatible=pool.filter(row=>!selected.size||requirements(row).every(k=>selected.has(k)));
+  const matches=compatible.filter(row=>!exact.checked||requirements(row).length===sources.size);
+  const byName=(a,b)=>a.dataset.model.localeCompare(b.dataset.model);
+  const byScore=(a,b)=>b.dataset.miou-a.dataset.miou;
+  const bySize=(a,b)=>a.dataset.params-b.dataset.params;
+  const sort={score:(a,b)=>byScore(a,b)||bySize(a,b),params:(a,b)=>bySize(a,b)||byScore(a,b),name:byName};
+  matches.sort((a,b)=>sort[order.value](a,b)||byName(a,b));
+  const best=Math.max(...matches.map(r=>+r.dataset.miou)), light=Math.min(...matches.map(r=>+r.dataset.params));
+  rows.forEach(row=>row.hidden=!matches.includes(row));
+  const differentSizes=matches.some(r=>+r.dataset.params!==light);
+  const differentScores=matches.some(r=>+r.dataset.miou!==best);
+  const body=one('tbody');
+  for(const row of matches){
+    row.querySelector('.best').hidden=!differentScores||+row.dataset.miou!==best;
+    row.querySelector('.light').hidden=!differentSizes||+row.dataset.params!==light||!row.querySelector('.best').hidden;
+    body.append(row);
+  }
+  const n=matches.length;
+  one('#crop-note').hidden=family!=='lpis';
+  const total=n+' '+(n===1?tr('modèle','model'):tr('modèles','models'));
+  one('.to-results span').textContent=total;
+  one('#result-count').textContent=total+(selected.size?tr(' sur ',' of ')+pool.length:'');
+  one('.catalog-wrap').hidden=!n;
+  one('#score-context').hidden=!n;
+  order.disabled=n<2;
+  empty.hidden=n>0;
+  if(!n){
+    const relax=compatible.length>0;
+    empty.querySelector('p').textContent=relax?
+      tr('Certains modèles utilisent une partie de ces données.','Some models use a subset of these inputs.'):
+      tr('Aucun des poids publiés pour cette tâche ne fonctionne avec ces seules entrées.','None of the published weights for this task work with these inputs alone.');
+    const action=empty.querySelector('button');
+    action.textContent=relax?tr('Voir les modèles compatibles','Show compatible models'):tr('Afficher tous les modèles de la tâche','Show all models for this task');
+    action.onclick=()=>{if(!relax)selected.clear();exact.checked=false;render();one('#result-count').focus();};
+  }
+  syncUrl();
+}
+tasks.forEach(b=>b.onclick=()=>{family=b.dataset.task;render();});
+sensors.forEach(b=>b.onclick=()=>{
+  const k=b.dataset.sensor;
+  if(!selected.delete(k))selected.add(k);
+  render();
+});
+clear.onclick=()=>{selected.clear();render();};
+order.onchange=exact.onchange=render;
+render();
+</script>
+{% endblock %}

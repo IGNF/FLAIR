@@ -72,7 +72,8 @@ for fr in (True, False):
         tr("Bâtiment|Surface perméable|Surface imperméable|Sol nu|Eau|Conifères|Feuillus|Broussailles|Vigne|Surface herbacée|Culture|Terre labourée|Piscine|Neige|Coupe|Mixte|Ligneux|Serre|Indéterminé",
            "Building|Pervious surface|Impervious surface|Bare soil|Water|Conifers|Deciduous trees|Brushwood|Vineyard|Herbaceous vegetation|Crops|Ploughed land|Pool|Snow|Clear cut|Mixed|Woody plants|Greenhouse|Undefined").split('|'))))
     routes = [(None, 'index', 'home'), *((d, d['path'], 'dataset') for d in datasets),
-              (datasets[0], 'FLAIR-HUB/extensions', 'extensions')]
+              (datasets[0], 'FLAIR-HUB/extensions', 'extensions'),
+              (datasets[0], 'FLAIR-HUB/models', 'model_explorer')]
     for page, stem, kind in routes:
         base = '../' if page else './'
         template = env.get_template(kind + '.html')

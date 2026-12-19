@@ -21,13 +21,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{"Extensions · " if kind == "extensions"}}{{page.name if page else 'FLAIR'}} · {{t('Observation de la Terre','Earth observation')}} · IGN</title>
+<title>{{"Extensions · " if kind == "extensions" else "Model Explorer · " if kind == "model_explorer"}}{{page.name if page else 'FLAIR'}} · {{t('Observation de la Terre','Earth observation')}} · IGN</title>
 <meta name="description" content="{{page.title if page else t('Jeux de données, modèles et publications de l’IGN pour cartographier l’occupation du sol par intelligence artificielle.', 'IGN datasets, models and publications for mapping land cover with artificial intelligence.')}}">
 <link rel="alternate" hreflang="{{t('en','fr')}}" href="{{alternate}}">
 <link rel="icon" href="{{base}}assets/mark.svg">
 <link rel="preload" href="{{base}}assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{base}}assets/site.css">
-{% if not page %}<link rel="stylesheet" href="{{base}}assets/models.css">{% endif %}
+{% if not page or kind=='model_explorer' %}<link rel="stylesheet" href="{{base}}assets/models.css">{% endif %}
 <link rel="stylesheet" href="{{base}}assets/discover.css">
 <script defer src="{{base}}assets/site.js"></script>
 {% if not page %}
@@ -47,16 +47,17 @@
 <nav id="menu" aria-label="{{t('Navigation principale','Main navigation')}}">
 <a href="{{home}}#top" {{'aria-current=page' if not page}}>{{t('Accueil','Home')}}</a>
 <details class="dropdown">
-<summary {{'aria-current=page' if page}}>{{t('Jeux de données','Datasets')}} {{icon('chev')}}</summary>
+<summary {{'aria-current=page' if page and kind!='model_explorer'}}>{{t('Jeux de données','Datasets')}} {{icon('chev')}}</summary>
 <div><a href="{{home}}#datasets">{{t('Tous les jeux','All datasets')}}</a>
 {% for d in datasets %}<a href="{{base}}{{url(d.path)}}">{{d.name}} <small>{{d.year}}</small></a>{% endfor %}
 <a href="{{home}}#coverage">{{t('Comparateur','Compare layers')}} {{icon('layers')}}</a>
+<a href="{{base}}{{url('FLAIR-HUB/models')}}">Model Explorer {{icon('right')}}</a>
 <a href="{{base}}{{url('FLAIR-HUB/extensions')}}">Extensions FLAIR-HUB {{icon('right')}}</a>
 </div>
 </details>
-<a href="{{home}}#models">{{t('Modèles & code','Models & code')}}</a>
+<a href="{{home}}#models" {{'aria-current=page' if kind=='model_explorer'}}>{{t('Modèles & code','Models & code')}}</a>
 <a href="{{home}}#papers">Publications</a>
-<a href="{{home}}#about">{{t('À propos','About')}}</a>
+<a href="#about">{{t('À propos & contact','About & contact')}}</a>
 </nav>
 <div class="tools">
 <details class="dropdown lang"><summary>{{icon('globe')}} {{lang|upper}} {{icon('chev')}}</summary>
@@ -75,7 +76,7 @@
 {{ext('https://www.ign.fr/', 'IGN France')}}</div>
 <div><h3>{{t('Licence et attribution','Licence and attribution')}}</h3>
 <p>{{t('Données © IGN, sous','Data © IGN, released under the')}} {{ext('https://www.etalab.gouv.fr/wp-content/uploads/2018/11/open-licence.pdf',t('Licence Ouverte 2.0','Open Licence 2.0'))}}. {{t('Citez l’article associé au jeu utilisé.','Please cite the paper for the dataset you use.')}}</p></div>
-<div><h3>Contact</h3><a href="mailto:flair@ign.fr">flair@ign.fr {{icon('out')}}</a></div>
+<div><h3>Contact</h3><a href="mailto:flair@ign.fr">{{icon('mail')}} flair@ign.fr</a></div>
 <a class="circle" href="#top" aria-label="{{t('Haut de page','Back to top')}}">{{icon('up')}}</a>
 </div>
 </footer>

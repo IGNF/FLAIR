@@ -4,7 +4,230 @@
     "zip": [
       "https://storage.gra.cloud.ovh.net/v1/AUTH_366279ce616242ebb14161b7991a8461/defi-ia/flair_hub/FLAIR-HUB_TOY_DATASET.zip"
     ],
-    "freq": []
+    "freq": [],
+    "catalog": [
+      {
+        "key": "LC-A_IR_convnextv2base-unet",
+        "inputs": [
+          "ir"
+        ],
+        "arch": "ConvNeXt V2 Base · U-Net",
+        "miou": 64.13,
+        "params": 92.8
+      },
+      {
+        "key": "LC-A_IR_convnextv2base-upernet",
+        "inputs": [
+          "ir"
+        ],
+        "arch": "ConvNeXt V2 Base · UPerNet",
+        "miou": 63.77,
+        "params": 90.2
+      },
+      {
+        "key": "LC-A_IR_convnextv2tiny-upernet",
+        "inputs": [
+          "ir"
+        ],
+        "arch": "ConvNeXt V2 Tiny · UPerNet",
+        "miou": 62.73,
+        "params": 29.8
+      },
+      {
+        "key": "LC-A_IR_swinbase-unet",
+        "inputs": [
+          "ir"
+        ],
+        "arch": "Swin Base · U-Net",
+        "miou": 64.8,
+        "params": 92.8
+      },
+      {
+        "key": "LC-A_IR_swinbase-upernet",
+        "inputs": [
+          "ir"
+        ],
+        "arch": "Swin Base · UPerNet",
+        "miou": 64.13,
+        "params": 89.4
+      },
+      {
+        "key": "LC-A_IR_swinlarge-upernet",
+        "inputs": [
+          "ir"
+        ],
+        "arch": "Swin Large · UPerNet",
+        "miou": 64.8,
+        "params": 199.4
+      },
+      {
+        "key": "LC-A_IR_swinsmall-upernet",
+        "inputs": [
+          "ir"
+        ],
+        "arch": "Swin Small · UPerNet",
+        "miou": 63.18,
+        "params": 50.7
+      },
+      {
+        "key": "LC-A_IR_swintiny-upernet",
+        "inputs": [
+          "ir"
+        ],
+        "arch": "Swin Tiny · UPerNet",
+        "miou": 62.16,
+        "params": 29.4
+      },
+      {
+        "key": "LC-A_RGB_swinbase-upernet",
+        "inputs": [
+          "rgb"
+        ],
+        "arch": "Swin Base · UPerNet",
+        "miou": 64.05,
+        "params": 89.4
+      },
+      {
+        "key": "LC-A_RGB_swinlarge-upernet",
+        "inputs": [
+          "rgb"
+        ],
+        "arch": "Swin Large · UPerNet",
+        "miou": 63.36,
+        "params": 199.4
+      },
+      {
+        "key": "LC-A_RGB_swinsmall-upernet",
+        "inputs": [
+          "rgb"
+        ],
+        "arch": "Swin Small · UPerNet",
+        "miou": 61.87,
+        "params": 50.7
+      },
+      {
+        "key": "LC-A_RGB_swintiny-upernet",
+        "inputs": [
+          "rgb"
+        ],
+        "arch": "Swin Tiny · UPerNet",
+        "miou": 62.01,
+        "params": 29.4
+      },
+      {
+        "key": "LC-B_IR_swinbase-upernet",
+        "inputs": [
+          "ir",
+          "dem"
+        ],
+        "arch": "Swin Base · UPerNet",
+        "miou": 65.12,
+        "params": 181.4
+      },
+      {
+        "key": "LC-B_RGB_swinbase-upernet",
+        "inputs": [
+          "rgb",
+          "dem"
+        ],
+        "arch": "Swin Base · UPerNet",
+        "miou": 64.49,
+        "params": 181.4
+      },
+      {
+        "key": "LC-D_swinbase-upernet",
+        "inputs": [
+          "ir",
+          "s2"
+        ],
+        "arch": "Swin Base · UPerNet + U-TAE",
+        "miou": 64.69,
+        "params": 93.9
+      },
+      {
+        "key": "LC-F_swinbase-upernet",
+        "inputs": [
+          "ir",
+          "s2",
+          "s1"
+        ],
+        "arch": "Swin Base · UPerNet + U-TAE",
+        "miou": 64.87,
+        "params": 97.7
+      },
+      {
+        "key": "LC-G_utae",
+        "inputs": [
+          "s2"
+        ],
+        "arch": "U-TAE",
+        "miou": 34.24,
+        "params": 0.9
+      },
+      {
+        "key": "LC-I_swinbase-upernet",
+        "inputs": [
+          "spot"
+        ],
+        "arch": "Swin Base · UPerNet",
+        "miou": 43.49,
+        "params": 89.2
+      },
+      {
+        "key": "LC-L_swinbase-upernet",
+        "inputs": [
+          "ir",
+          "dem",
+          "spot",
+          "s2",
+          "s1"
+        ],
+        "arch": "Swin Base · UPerNet + U-TAE",
+        "miou": 65.78,
+        "params": 276.4
+      },
+      {
+        "key": "LPIS-A_swinbase-upernet",
+        "inputs": [
+          "ir"
+        ],
+        "arch": "Swin Base · UPerNet",
+        "miou": 22.3,
+        "params": 89.4
+      },
+      {
+        "key": "LPIS-F_utae",
+        "inputs": [
+          "s2"
+        ],
+        "arch": "U-TAE",
+        "miou": 21.75,
+        "params": 0.9
+      },
+      {
+        "key": "LPIS-I_swinbase-upernet",
+        "inputs": [
+          "spot",
+          "s2",
+          "s1"
+        ],
+        "arch": "Swin Base · UPerNet + U-TAE",
+        "miou": 35.76,
+        "params": 97.5
+      },
+      {
+        "key": "LPIS-J_swinbase-upernet",
+        "inputs": [
+          "ir",
+          "spot",
+          "s2",
+          "s1"
+        ],
+        "arch": "Swin Base · UPerNet + U-TAE",
+        "miou": 32.35,
+        "params": 186.9
+      }
+    ]
   },
   "FLAIR-1": {
     "bib": "@article{ign2022flair1,\n  doi = {10.13140/RG.2.2.30183.73128/1},\n  url = {https://arxiv.org/pdf/2211.12979.pdf},\n  author = {Garioud, Anatol and Peillet, Stéphane and Bookjans, Eva and Giordano, Sébastien and Wattrelos, Boris},\n  title = {FLAIR #1: semantic segmentation and domain adaptation dataset},\n  publisher = {arXiv},\n  year = {2022}\n}",

@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model Explorer · FLAIR-HUB · Earth observation · IGN</title>
+<meta name="description" content="FLAIR-HUB: Large-scale multimodal dataset for land cover and crop mapping">
+<link rel="alternate" hreflang="fr" href="../FLAIR-HUB/models_fr.html">
+<link rel="icon" href="../assets/mark.svg">
+<link rel="preload" href="../assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/models.css"><link rel="stylesheet" href="../assets/discover.css">
+<script defer src="../assets/site.js"></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 21V3m-8 8 8-8 8 8"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2c-6 6-6 14 0 20 6-6 6-14 0-20Z"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+<symbol id="i-quote" viewBox="0 0 24 24"><path d="M3 17h7V9H6l2-4H5L3 9ZM14 17h7V9h-4l2-4h-3l-2 4Z"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M2 7 12 2l10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M15 3 9 21"/></symbol>
+<symbol id="i-compare" viewBox="0 0 24 24"><path d="M9 4H3v16h6zm6 0v16h6V4ZM12 2v20"/></symbol>
+<symbol id="i-cross" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+<symbol id="i-split" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M3 15v6h18v-6M12 2v13m-5-5 5 5 5-5"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6m-6 5h6"/></symbol>
+<symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2 2 7v10l10 5 10-5V7ZM2 7l10 5 10-5M12 12v10"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 17l5-5 4 4 4-6 5 6M10 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0"/></symbol>
+<symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.66 22.61c.58.1.8-.25.8-.56v-2.17c-3.25.71-3.93-1.37-3.93-1.37-.52-1.35-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.77 2.71 1.26 3.38.96.1-.76.4-1.27.74-1.56-2.59-.3-5.31-1.3-5.31-5.78 0-1.27.45-2.32 1.2-3.13-.12-.3-.52-1.49.12-3.1 0 0 .99-.32 3.21 1.19a11 11 0 0 1 5.84 0c2.22-1.51 3.21-1.19 3.21-1.19.64 1.61.24 2.8.12 3.1.75.81 1.2 1.86 1.2 3.13 0 4.49-2.73 5.48-5.33 5.77.42.36.79 1.07.79 2.16v3.2c0 .31.21.67.81.56A11.6 11.6 0 0 0 12 .7"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+</svg><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="identity" href="../index.html" aria-label="IGN FLAIR"><img src="../assets/ign.png" width="60" height="40" alt="IGN"><svg class="wordmark" aria-hidden="true" viewBox="0 0 354 82" fill="currentColor">
+  <path d="M1 1h61v16H20v17h37v16H20v31H1zM74 1h19v63h36v17H74z"/>
+  <path fill="var(--flair-blue)" d="M137 81 171 1h18l34 80-43-24zm43-54-9 22 9-5 9 5z" fill-rule="evenodd"/>
+  <path fill="var(--flair-blue)" d="M233 1h19v80h-19z"/>
+  <path d="M270 1h42c19 0 31 10 31 27 0 12-6 21-16 25l23 28h-24l-20-25h-17v25h-19zm19 16v23h21q14 0 14-12 0-11-14-11z" fill-rule="evenodd"/>
+</svg></a>
+<nav id="menu" aria-label="Main navigation">
+<a href="../index.html#top" >Home</a>
+<details class="dropdown">
+<summary >Datasets <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chev"/></svg></summary>
+<div><a href="../index.html#datasets">All datasets</a>
+<a href="../FLAIR-HUB/flairhub.html">FLAIR-HUB <small>2026</small></a><a href="../FLAIR2/flair_2.html">FLAIR #2 <small>2023</small></a><a href="../FLAIR1/flair_1.html">FLAIR #1 <small>2022</small></a><a href="../index.html#coverage">Compare layers <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-layers"/></svg></a>
+<a href="../FLAIR-HUB/models.html">Model Explorer <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-right"/></svg></a>
+<a href="../FLAIR-HUB/extensions.html">Extensions FLAIR-HUB <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-right"/></svg></a>
+</div>
+</details>
+<a href="../index.html#models" aria-current=page>Models &amp; code</a>
+<a href="../index.html#papers">Publications</a>
+<a href="#about">About &amp; contact</a>
+</nav>
+<div class="tools">
+<details class="dropdown lang"><summary><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-globe"/></svg> EN <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chev"/></svg></summary>
+<div><a href="../FLAIR-HUB/models_fr.html" lang="fr">Français</a></div>
+</details>
+<button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Menu"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-menu"/></svg></button>
+</div>
+</div></header>
+<main id="main">
+<section class="wrap finder" id="model-explorer">
+<a class="to-hub" href="flairhub.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-left"/></svg> FLAIR-HUB</a>
+<div class="finder-head">
+<h1>Model Explorer</h1>
+<div class="task-switch" role="group" aria-label="Task">
+<button type="button" data-task="lc" aria-pressed="true">
+<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2ZM9 3v16m6-14v16M3 13l6-3 6 3 6-3"/></svg>
+Land cover <span>CoSIA</span></button>
+<button type="button" data-task="lpis" aria-pressed="false">
+<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22V10m0 1q-6-5 0-10 6 5 0 10Zm0 4Q4 15 4 7q8 0 8 8Zm0 0q8 0 8-8-8 0-8 8Zm0 6q-8 0-8-6 8 0 8 6Zm0 0q8 0 8-6-8 0-8 6Z"/></svg>
+Crop types <span>LPIS</span></button>
+</div></div>
+<p class="finder-lead">Select the data you have to find compatible pretrained models.</p>
+<div class="filter-head">
+<h2 id="inputs-heading">Available data</h2>
+<button class="reset-filter" disabled>Clear all <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-cross"/></svg></button>
+</div>
+<div class="sensors" role="group" aria-labelledby="inputs-heading">
+<button class="sensor" data-sensor="rgb" aria-pressed="false">
+<span class="sensor-pic" aria-hidden="true">
+<img src="../assets/tiles/6-rgb.webp" alt="">
+</span>
+<span class="selection-mark" aria-hidden="true"><svg viewBox="0 0 20 20" class="icon"><path d="M4 10h12M10 4v12"/><path d="m4 10 4 4 8-9"/></svg></span>
+<strong>Aerial RGB</strong><small>Red, green, blue</small>
+</button>
+<button class="sensor" data-sensor="ir" aria-pressed="false">
+<span class="sensor-pic" aria-hidden="true">
+<img src="../assets/tiles/6-ir.webp" alt="">
+</span>
+<span class="selection-mark" aria-hidden="true"><svg viewBox="0 0 20 20" class="icon"><path d="M4 10h12M10 4v12"/><path d="m4 10 4 4 8-9"/></svg></span>
+<strong>Aerial IR</strong><small>NIR, red, green</small>
+</button>
+<button class="sensor" data-sensor="dem" aria-pressed="false">
+<span class="sensor-pic" aria-hidden="true">
+<svg viewBox="155 207 160 79" preserveAspectRatio="xMidYMid slice"><image href="../img/FLAIR-HUB_overview_dark.png" width="1489" height="1037"/></svg>
+</span>
+<span class="selection-mark" aria-hidden="true"><svg viewBox="0 0 20 20" class="icon"><path d="M4 10h12M10 4v12"/><path d="m4 10 4 4 8-9"/></svg></span>
+<strong>Elevation</strong><small>DSM and DTM</small>
+</button>
+<button class="sensor" data-sensor="spot" aria-pressed="false">
+<span class="sensor-pic" aria-hidden="true">
+<svg viewBox="101 571 160 72" preserveAspectRatio="xMidYMid slice"><image href="../img/FLAIR-HUB_overview_dark.png" width="1489" height="1037"/></svg>
+</span>
+<span class="selection-mark" aria-hidden="true"><svg viewBox="0 0 20 20" class="icon"><path d="M4 10h12M10 4v12"/><path d="m4 10 4 4 8-9"/></svg></span>
+<strong>SPOT 6/7</strong><small>NIR, red, green</small>
+</button>
+<button class="sensor" data-sensor="s2" aria-pressed="false">
+<span class="sensor-pic" aria-hidden="true">
+<svg viewBox="153 681 160 91" preserveAspectRatio="xMidYMid slice"><image href="../img/FLAIR-HUB_overview_dark.png" width="1489" height="1037"/></svg>
+</span>
+<span class="selection-mark" aria-hidden="true"><svg viewBox="0 0 20 20" class="icon"><path d="M4 10h12M10 4v12"/><path d="m4 10 4 4 8-9"/></svg></span>
+<strong>Sentinel-2</strong><small>Series · 10 bands</small>
+</button>
+<button class="sensor" data-sensor="s1" aria-pressed="false">
+<span class="sensor-pic" aria-hidden="true">
+<svg viewBox="215 811 160 156" preserveAspectRatio="xMidYMid slice"><image href="../img/FLAIR-HUB_overview_dark.png" width="1489" height="1037"/></svg>
+</span>
+<span class="selection-mark" aria-hidden="true"><svg viewBox="0 0 20 20" class="icon"><path d="M4 10h12M10 4v12"/><path d="m4 10 4 4 8-9"/></svg></span>
+<strong>Sentinel-1</strong><small>Radar · VV and VH</small>
+</button>
+</div>
+<div class="match-options">
+<label class="exact"><input type="checkbox" id="exact" aria-describedby="match-help"><span aria-hidden="true"></span>Exact match</label>
+<a class="to-results" href="#results"><span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down"/></svg></a>
+<p id="match-help"></p>
+</div>
+<div class="results-head" id="results">
+<h2 aria-live="polite" aria-atomic="true" id="result-count" tabindex="-1">23 models</h2>
+<label>Sort by<select id="sort">
+<option value="score">Highest mIoU</option>
+<option value="params">Fewest parameters</option>
+<option value="name">Model name</option>
+</select></label>
+</div>
+<p class="score-context" id="score-context">mIoU on the official FLAIR-HUB test set (<code>split_1</code> · 50,700 patches).</p>
+<div class="catalog-wrap">
+<table class="catalog" aria-labelledby="result-count" aria-describedby="score-context">
+<thead><tr><th scope="col">Model and architecture</th><th scope="col">Required inputs</th><th scope="col">mIoU</th><th scope="col">Parameters</th><th scope="col">Weights</th></tr></thead>
+<tbody>
+<tr data-family="lc" data-model="LC-L_swinbase-upernet" data-inputs="ir dem spot s2 s1" data-miou="65.78" data-params="276.4">
+<th scope="row"><strong>LC-L</strong>
+<span class="award best" hidden>Best mIoU</span>
+<span class="award light" hidden>Lightest</span>
+<small>Swin Base · UPerNet + U-TAE</small></th>
+<td><div class="needs"><span data-input="ir" title="Aerial IR · NIR, red, green">Aerial IR</span>
+<span data-input="dem" title="Elevation · DSM and DTM">Elevation</span>
+<span data-input="spot" title="SPOT 6/7 · NIR, red, green">SPOT</span>
+<span data-input="s2" title="Sentinel-2 · Series · 10 bands">S2</span>
+<span data-input="s1" title="Sentinel-1 · Radar · VV and VH">S1</span>
+</div></td>
+<td class="score"><span class="phone-label">mIoU </span>65.78 %<div aria-hidden="true" style="--score:65.78%"></div></td>
+<td class="params"><span class="phone-label">Parameters </span>276.4 M</td>
+<td><a class="checkpoint" href="https://huggingface.co/IGNF/FLAIR-HUB_LC-L_swinbase-upernet" aria-label="Hugging Face · LC-L_swinbase-upernet" target="_blank" rel="noopener noreferrer"><img src="../assets/huggingface.svg" alt="" width="20" height="20">Hugging Face <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a></td>
+</tr>
+<tr data-family="lc" data-model="LC-B_IR_swinbase-upernet" data-inputs="ir dem" data-miou="65.12" data-params="181.4">
+<th scope="row"><strong>LC-B IR</strong>
+<span class="award best" hidden>Best mIoU</span>
+<span class="award light" hidden>Lightest</span>
+<small>Swin Base · UPerNet</small></th>
+<td><div class="needs"><span data-input="ir" title="Aerial IR · NIR, red, green">Aerial IR</span>
+<span data-input="dem" title="Elevation · DSM and DTM">Elevation</span>
+</div></td>
+<td class="score"><span class="phone-label">mIoU </span>65.12 %<div aria-hidden="true" style="--score:65.12%"></div></td>
+<td class="params"><span class="phone-label">Parameters </span>181.4 M</td>
+<td><a class="checkpoint" href="https://huggingface.co/IGNF/FLAIR-HUB_LC-B_IR_swinbase-upernet" aria-label="Hugging Face · LC-B_IR_swinbase-upernet" target="_blank" rel="noopener noreferrer"><img src="../assets/huggingface.svg" alt="" width="20" height="20">Hugging Face <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a></td>
+</tr>
+<tr data-family="lc" data-model="LC-F_swinbase-upernet" data-inputs="ir s2 s1" data-miou="64.87" data-params="97.7">
+<th scope="row"><strong>LC-F</strong>
+<span class="award best" hidden>Best mIoU</span>
+<span class="award light" hidden>Lightest</span>
+<small>Swin Base · UPerNet + U-TAE</small></th>
+<td><div class="needs"><span data-input="ir" title="Aerial IR · NIR, red, green">Aerial IR</span>
+<span data-input="s2" title="Sentinel-2 · Series · 10 bands">S2</span>
+<span data-input="s1" title="Sentinel-1 · Radar · VV and VH">S1</span>
+</div></td>
+<td class="score"><span class="phone-label">mIoU </span>64.87 %<div aria-hidden="true" style="--score:64.87%"></div></td>
+<td class="params"><span class="phone-label">Parameters </span>97.7 M</td>
+<td><a class="checkpoint" href="https://huggingface.co/IGNF/FLAIR-HUB_LC-F_swinbase-upernet" aria-label="Hugging Face · LC-F_swinbase-upernet" target="_blank" rel="noopener noreferrer"><img src="../assets/huggingface.svg" alt="" width="20" height="20">Hugging Face <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a></td>
+</tr>
+<tr data-family="lc" data-model="LC-A_IR_swinbase-unet" data-inputs="ir" data-miou="64.8" data-params="92.8">
+<th scope="row"><strong>LC-A IR</strong>
+<span class="award best" hidden>Best mIoU</span>
+<span class="award light" hidden>Lightest</span>
+<small>Swin Base · U-Net</small></th>
+<td><div class="needs"><span data-input="ir" title="Aerial IR · NIR, red, green">Aerial IR</span>
+</div></td>
+<td class="score"><span class="phone-label">mIoU </span>64.80 %<div aria-hidden="true" style="--score:64.8%"></div></td>
+<td class="params"><span class="phone-label">Parameters </span>92.8 M</td>
+<td><a class="checkpoint" href="https://huggingface.co/IGNF/FLAIR-HUB_LC-A_IR_swinbase-unet" aria-label="Hugging Face · LC-A_IR_swinbase-unet" target="_blank" rel="noopener noreferrer"><img src="../assets/huggingface.svg" alt="" width="20" height="20">Hugging Face <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a></td>
+</tr>
+<tr data-family="lc" data-model="LC-A_IR_swinlarge-upernet" data-inputs="ir" data-miou="64.8" data-params="199.4">
+<th scope="row"><strong>LC-A IR</strong>
+<span class="award best" hidden>Best mIoU</span>
+<span class="award light" hidden>Lightest</span>
+<small>Swin Large · UPerNet</small></th>
+<td><div class="needs"><span data-input="ir" title="Aerial IR · NIR, red, green">Aerial IR</span>
+</div></td>
+<td class="score"><span class="phone-label">mIoU </span>64.80 %<div aria-hidden="true" style="--score:64.8%"></div></td>
+<td class="params"><span class="phone-label">Parameters </span>199.4 M</td>
+<td><a class="checkpoint" href="https://huggingface.co/IGNF/FLAIR-HUB_LC-A_IR_swinlarge-upernet" aria-label="Hugging Face · LC-A_IR_swinlarge-upernet" target="_blank" rel="noopener noreferrer"><img src="../assets/huggingface.svg" alt="" width="20" height="20">Hugging Face <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a></td>
+</tr>
+<tr data-family="lc" data-model="LC-D_swinbase-upernet" data-inputs="ir s2" data-miou="64.69" data-params="93.9">
+<th scope="row"><strong>LC-D</strong>
+<span class="award best" hidden>Best mIoU</span>
+<span class="award light" hidden>Lightest</span>
+<small>Swin Base · UPerNet + U-TAE</small></th>
+<td><div class="needs"><span data-input="ir" title="Aerial IR · NIR, red, green">Aerial IR</span>
+<span data-input="s2" title="Sentinel-2 · Series · 10 bands">S2</span>
+</div></td>
+<td class="score"><span class="phone-label">mIoU </span>64.69 %<div aria-hidden="true" style="--score:64.69%"></div></td>
+<td class="params"><span class="phone-label">Parameters </span>93.9 M</td>
+<td><a class="checkpoint" href="https://huggingface.co/IGNF/FLAIR-HUB_LC-D_swinbase-upernet" aria-label="Hugging Face · LC-D_swinbase-upernet" target="_blank" rel="noopener noreferrer"><img src="../assets/huggingface.svg" alt="" width="20" height="20">Hugging Face <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a></td>
+</tr>
+<tr data-family="lc" data-model="LC-B_RGB_swinbase-upernet" data-inputs="rgb dem" data-miou="64.49" data-params="181.4">
+<th scope="row"><strong>LC-B RGB</strong>
+<span class="award best" hidden>Best mIoU</span>
+<span class="award light" hidden>Lightest</span>
+<small>Swin Base · UPerNet</small></th>
+<td><div class="needs"><span data-input="rgb" title="Aerial RGB · Red, green, blue">RGB</span>
+<span data-input="dem" title="Elevation · DSM and DTM">Elevation</span>
+</div></td>
+<td class="score"><span class="phone-label">mIoU </span>64.49 %<div aria-hidden="true" style="--score:64.49%"></div></td>
+<td class="params"><span class="phone-label">Parameters </span>181.4 M</td>
+<td><a class="checkpoint" href="https://huggingface.co/IGNF/FLAIR-HUB_LC-B_RGB_swinbase-upernet" aria-label="Hugging Face · LC-B_RGB_swinbase-upernet" target="_blank" rel="noopener noreferrer"><img src="../assets/huggingface.svg" alt="" width="20" height="20">Hugging Face <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a></td>
+</tr>
+<tr data-family="lc" data-model="LC-A_IR_convnextv2base-unet" data-inputs="ir" data-miou="64.13" data-params="92.8">
+<th scope="row"><strong>LC-A IR</strong>
+<span class="award best" hidden>Best mIoU</span>
+<span class="award light" hidden>Lightest</span>
+<small>ConvNeXt V2 Base · U-Net</small></th>
+<td><div class="needs"><span data-input="ir" title="Aerial IR · NIR, red, green">Aerial IR</span>
+</div></td>
+<td class="score"><span class="phone-label">mIoU </span>64.13 %<div aria-hidden="true" style="--score:64.13%"></div></td>
+<td class="params"><span class="phone-label">Parameters </span>92.8 M</td>
+<td><a class="checkpoint" href="https://huggingface.co/IGNF/FLAIR-HUB_LC-A_IR_convnextv2base-unet" aria-label="Hugging Face · LC-A_IR_convnextv2base-unet" target="_blank" rel="noopener noreferrer"><img src="../assets/huggingface.svg" alt="" width="20" height="20">Hugging Face <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a></td>
+</tr>
+<tr data-family="lc" data-model="LC-A_IR_swinbase-upernet" data-inputs="ir" data-miou="64.13" data-params="89.4">
+<th scope="row"><strong>LC-A IR</strong>
+<span class="award best" hidden>Best mIoU</span>
+<span class="award light" hidden>Lightest</span>
+<small>Swin Base · UPerNet</small></th>
+<td><div class="needs"><span data-input="ir" title="Aerial IR · NIR, red, green">Aerial IR</span>
+</div></td>
+<td class="score"><span class="phone-label">mIoU </span>64.13 %<div aria-hidden="true" style="--score:64.13%"></div></td>
+<td class="params"><span class="phone-label">Parameters </span>89.4 M</td>
+<td><a class="checkpoint" href="https://huggingface.co/IGNF/FLAIR-HUB_LC-A_IR_swinbase-upernet" aria-label="Hugging Face · LC-A_IR_swinbase-upernet" target="_blank" rel="noopener noreferrer"><img src="../assets/huggingface.svg" alt="" width="20" height="20">Hugging Face <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a></td>
+</tr>
+<tr data-family="lc" data-model="LC-A_RGB_swinbase-upernet" data-inputs="rgb" data-miou="64.05" data-params="89.4">
+<th scope="row"><strong>LC-A RGB</strong>
+<span class="award best" hidden>Best mIoU</span>
+<span class="award light" hidden>Lightest</span>
+<small>Swin Base · UPerNet</small></th>
+<td><div class="needs"><span data-input="rgb" title="Aerial RGB · Red, green, blue">RGB</span>
+</div></td>
+<td class="score"><span class="phone-label">mIoU </span>64.05 %<div aria-hidden="true" style="--score:64.05%"></div></td>
+<td class="params"><span class="phone-label">Parameters </span>89.4 M</td>
+<td><a class="checkpoint" href="https://huggingface.co/IGNF/FLAIR-HUB_LC-A_RGB_swinbase-upernet" aria-label="Hugging Face · LC-A_RGB_swinbase-upernet" target="_blank" rel="noopener noreferrer"><img src="../assets/huggingface.svg" alt="" width="20" height="20">Hugging Face <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a></td>
+</tr>
+<tr data-family="lc" data-model="LC-A_IR_convnextv2base-upernet" data-inputs="ir" data-miou="63.77" data-params="90.2">
+<th scope="row"><strong>LC-A IR</strong>
+<span class="award best" hidden>Best mIoU</span>
+<span class="award light" hidden>Lightest</span>
+<small>ConvNeXt V2 Base · UPerNet</small></th>
+<td><div class="needs"><span data-input="ir" title="Aerial IR · NIR, red, green">Aerial IR</span>
+</div></td>
+<td class="score"><span class="phone-label">mIoU </span>63.77 %<div aria-hidden="true" style="--score:63.77%"></div></td>
+<td class="params"><span class="phone-label">Parameters </span>90.2 M</td>
+<td><a class="checkpoint" href="https://huggingface.co/IGNF/FLAIR-HUB_LC-A_IR_convnextv2base-upernet" aria-label="Hugging Face · LC-A_IR_convnextv2base-upernet" target="_blank" rel="noopener noreferrer"><img src="../assets/huggingface.svg" alt="" width="20" height="20">Hugging Face <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a></td>
+</tr>
+<tr data-family="lc" data-model="LC-A_RGB_swinlarge-upernet" data-inputs="rgb" data-miou="63.36" data-params="199.4">
+<th scope="row"><strong>LC-A RGB</strong>
+<span class="award best" hidden>Best mIoU</span>
+<span class="award light" hidden>Lightest</span>
+<small>Swin Large · UPerNet</small></th>
+<td><div class="needs"><span data-input="rgb" title="Aerial RGB · Red, green, blue">RGB</span>
+</div></td>
+<td class="score"><span class="phone-label">mIoU </span>63.36 %<div aria-hidden="true" style="--score:63.36%"></div></td>
+<td class="params"><span class="phone-label">Parameters </span>199.4 M</td>
+<td><a class="checkpoint" href="https://huggingface.co/IGNF/FLAIR-HUB_LC-A_RGB_swinlarge-upernet" aria-label="Hugging Face · LC-A_RGB_swinlarge-upernet" target="_blank" rel="noopener noreferrer"><img src="../assets/huggingface.svg" alt="" width="20" height="20">Hugging Face <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a></td>
+</tr>
+<tr data-family="lc" data-model="LC-A_IR_swinsmall-upernet" data-inputs="ir" data-miou="63.18" data-params="50.7">
+<th scope="row"><strong>LC-A IR</strong>
+<span class="award best" hidden>Best mIoU</span>
+<span class="award light" hidden>Lightest</span>
+<small>Swin Small · UPerNet</small></th>
+<td><div class="needs"><span data-input="ir" title="Aerial IR · NIR, red, green">Aerial IR</span>
+</div></td>
+<td class="score"><span class="phone-label">mIoU </span>63.18 %<div aria-hidden="true" style="--score:63.18%"></div></td>
+<td class="params"><span class="phone-label">Parameters </span>50.7 M</td>
+<td><a class="checkpoint" href="https://huggingface.co/IGNF/FLAIR-HUB_LC-A_IR_swinsmall-upernet" aria-label="Hugging Face · LC-A_IR_swinsmall-upernet" target="_blank" rel="noopener noreferrer"><img src="../assets/huggingface.svg" alt="" width="20" height="20">Hugging Face <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a></td>
+</tr>
+<tr data-family="lc" data-model="LC-A_IR_convnextv2tiny-upernet" data-inputs="ir" data-miou="62.73" data-params="29.8">
+<th scope="row"><strong>LC-A IR</strong>
+<span class="award best" hidden>Best mIoU</span>
+<span class="award light" hidden>Lightest</span>
+<small>ConvNeXt V2 Tiny · UPerNet</small></th>
+<td><div class="needs"><span data-input="ir" title="Aerial IR · NIR, red, green">Aerial IR</span>
+</div></td>
+<td class="score"><span class="phone-label">mIoU </span>62.73 %<div aria-hidden="true" style="--score:62.73%"></div></td>
+<td class="params"><span class="phone-label">Parameters </span>29.8 M</td>
+<td><a class="checkpoint" href="https://huggingface.co/IGNF/FLAIR-HUB_LC-A_IR_convnextv2tiny-upernet" aria-label="Hugging Face · LC-A_IR_convnextv2tiny-upernet" target="_blank" rel="noopener noreferrer"><img src="../assets/huggingface.svg" alt="" width="20" height="20">Hugging Face <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a></td>
+</tr>
+<tr data-family="lc" data-model="LC-A_IR_swintiny-upernet" data-inputs="ir" data-miou="62.16" data-params="29.4">
+<th scope="row"><strong>LC-A IR</strong>
+<span class="award best" hidden>Best mIoU</span>
+<span class="award light" hidden>Lightest</span>
+<small>Swin Tiny · UPerNet</small></th>
+<td><div class="needs"><span data-input="ir" title="Aerial IR · NIR, red, green">Aerial IR</span>
+</div></td>
+<td class="score"><span class="phone-label">mIoU </span>62.16 %<div aria-hidden="true" style="--score:62.16%"></div></td>
+<td class="params"><span class="phone-label">Parameters </span>29.4 M</td>
+<td><a class="checkpoint" href="https://huggingface.co/IGNF/FLAIR-HUB_LC-A_IR_swintiny-upernet" aria-label="Hugging Face · LC-A_IR_swintiny-upernet" target="_blank" rel="noopener noreferrer"><img src="../assets/huggingface.svg" alt="" width="20" height="20">Hugging Face <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a></td>
+</tr>
+<tr data-family="lc" data-model="LC-A_RGB_swintiny-upernet" data-inputs="rgb" data-miou="62.01" data-params="29.4">
+<th scope="row"><strong>LC-A RGB</strong>
+<span class="award best" hidden>Best mIoU</span>
+<span class="award light" hidden>Lightest</span>
+<small>Swin Tiny · UPerNet</small></th>
+<td><div class="needs"><span data-input="rgb" title="Aerial RGB · Red, green, blue">RGB</span>
+</div></td>
+<td class="score"><span class="phone-label">mIoU </span>62.01 %<div aria-hidden="true" style="--score:62.01%"></div></td>
+<td class="params"><span class="phone-label">Parameters </span>29.4 M</td>
+<td><a class="checkpoint" href="https://huggingface.co/IGNF/FLAIR-HUB_LC-A_RGB_swintiny-upernet" aria-label="Hugging Face · LC-A_RGB_swintiny-upernet" target="_blank" rel="noopener noreferrer"><img src="../assets/huggingface.svg" alt="" width="20" height="20">Hugging Face <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a></td>
+</tr>
+<tr data-family="lc" data-model="LC-A_RGB_swinsmall-upernet" data-inputs="rgb" data-miou="61.87" data-params="50.7">
+<th scope="row"><strong>LC-A RGB</strong>
+<span class="award best" hidden>Best mIoU</span>
+<span class="award light" hidden>Lightest</span>
+<small>Swin Small · UPerNet</small></th>
+<td><div class="needs"><span data-input="rgb" title="Aerial RGB · Red, green, blue">RGB</span>
+</div></td>
+<td class="score"><span class="phone-label">mIoU </span>61.87 %<div aria-hidden="true" style="--score:61.87%"></div></td>
+<td class="params"><span class="phone-label">Parameters </span>50.7 M</td>
+<td><a class="checkpoint" href="https://huggingface.co/IGNF/FLAIR-HUB_LC-A_RGB_swinsmall-upernet" aria-label="Hugging Face · LC-A_RGB_swinsmall-upernet" target="_blank" rel="noopener noreferrer"><img src="../assets/huggingface.svg" alt="" width="20" height="20">Hugging Face <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a></td>
+</tr>
+<tr data-family="lc" data-model="LC-I_swinbase-upernet" data-inputs="spot" data-miou="43.49" data-params="89.2">
+<th scope="row"><strong>LC-I</strong>
+<span class="award best" hidden>Best mIoU</span>
+<span class="award light" hidden>Lightest</span>
+<small>Swin Base · UPerNet</small></th>
+<td><div class="needs"><span data-input="spot" title="SPOT 6/7 · NIR, red, green">SPOT</span>
+</div></td>
+<td class="score"><span class="phone-label">mIoU </span>43.49 %<div aria-hidden="true" style="--score:43.49%"></div></td>
+<td class="params"><span class="phone-label">Parameters </span>89.2 M</td>
+<td><a class="checkpoint" href="https://huggingface.co/IGNF/FLAIR-HUB_LC-I_swinbase-upernet" aria-label="Hugging Face · LC-I_swinbase-upernet" target="_blank" rel="noopener noreferrer"><img src="../assets/huggingface.svg" alt="" width="20" height="20">Hugging Face <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a></td>
+</tr>
+<tr data-family="lpis" data-model="LPIS-I_swinbase-upernet" data-inputs="spot s2 s1" data-miou="35.76" data-params="97.5">
+<th scope="row"><strong>LPIS-I</strong>
+<span class="award best" hidden>Best mIoU</span>
+<span class="award light" hidden>Lightest</span>
+<small>Swin Base · UPerNet + U-TAE</small></th>
+<td><div class="needs"><span data-input="spot" title="SPOT 6/7 · NIR, red, green">SPOT</span>
+<span data-input="s2" title="Sentinel-2 · Series · 10 bands">S2</span>
+<span data-input="s1" title="Sentinel-1 · Radar · VV and VH">S1</span>
+</div></td>
+<td class="score"><span class="phone-label">mIoU </span>35.76 %<div aria-hidden="true" style="--score:35.76%"></div></td>
+<td class="params"><span class="phone-label">Parameters </span>97.5 M</td>
+<td><a class="checkpoint" href="https://huggingface.co/IGNF/FLAIR-HUB_LPIS-I_swinbase-upernet" aria-label="Hugging Face · LPIS-I_swinbase-upernet" target="_blank" rel="noopener noreferrer"><img src="../assets/huggingface.svg" alt="" width="20" height="20">Hugging Face <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a></td>
+</tr>
+<tr data-family="lc" data-model="LC-G_utae" data-inputs="s2" data-miou="34.24" data-params="0.9">
+<th scope="row"><strong>LC-G</strong>
+<span class="award best" hidden>Best mIoU</span>
+<span class="award light" hidden>Lightest</span>
+<small>U-TAE</small></th>
+<td><div class="needs"><span data-input="s2" title="Sentinel-2 · Series · 10 bands">S2</span>
+</div></td>
+<td class="score"><span class="phone-label">mIoU </span>34.24 %<div aria-hidden="true" style="--score:34.24%"></div></td>
+<td class="params"><span class="phone-label">Parameters </span>0.9 M</td>
+<td><a class="checkpoint" href="https://huggingface.co/IGNF/FLAIR-HUB_LC-G_utae" aria-label="Hugging Face · LC-G_utae" target="_blank" rel="noopener noreferrer"><img src="../assets/huggingface.svg" alt="" width="20" height="20">Hugging Face <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a></td>
+</tr>
+<tr data-family="lpis" data-model="LPIS-J_swinbase-upernet" data-inputs="ir spot s2 s1" data-miou="32.35" data-params="186.9">
+<th scope="row"><strong>LPIS-J</strong>
+<span class="award best" hidden>Best mIoU</span>
+<span class="award light" hidden>Lightest</span>
+<small>Swin Base · UPerNet + U-TAE</small></th>
+<td><div class="needs"><span data-input="ir" title="Aerial IR · NIR, red, green">Aerial IR</span>
+<span data-input="spot" title="SPOT 6/7 · NIR, red, green">SPOT</span>
+<span data-input="s2" title="Sentinel-2 · Series · 10 bands">S2</span>
+<span data-input="s1" title="Sentinel-1 · Radar · VV and VH">S1</span>
+</div></td>
+<td class="score"><span class="phone-label">mIoU </span>32.35 %<div aria-hidden="true" style="--score:32.35%"></div></td>
+<td class="params"><span class="phone-label">Parameters </span>186.9 M</td>
+<td><a class="checkpoint" href="https://huggingface.co/IGNF/FLAIR-HUB_LPIS-J_swinbase-upernet" aria-label="Hugging Face · LPIS-J_swinbase-upernet" target="_blank" rel="noopener noreferrer"><img src="../assets/huggingface.svg" alt="" width="20" height="20">Hugging Face <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a></td>
+</tr>
+<tr data-family="lpis" data-model="LPIS-A_swinbase-upernet" data-inputs="ir" data-miou="22.3" data-params="89.4">
+<th scope="row"><strong>LPIS-A</strong>
+<span class="award best" hidden>Best mIoU</span>
+<span class="award light" hidden>Lightest</span>
+<small>Swin Base · UPerNet</small></th>
+<td><div class="needs"><span data-input="ir" title="Aerial IR · NIR, red, green">Aerial IR</span>
+</div></td>
+<td class="score"><span class="phone-label">mIoU </span>22.30 %<div aria-hidden="true" style="--score:22.3%"></div></td>
+<td class="params"><span class="phone-label">Parameters </span>89.4 M</td>
+<td><a class="checkpoint" href="https://huggingface.co/IGNF/FLAIR-HUB_LPIS-A_swinbase-upernet" aria-label="Hugging Face · LPIS-A_swinbase-upernet" target="_blank" rel="noopener noreferrer"><img src="../assets/huggingface.svg" alt="" width="20" height="20">Hugging Face <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a></td>
+</tr>
+<tr data-family="lpis" data-model="LPIS-F_utae" data-inputs="s2" data-miou="21.75" data-params="0.9">
+<th scope="row"><strong>LPIS-F</strong>
+<span class="award best" hidden>Best mIoU</span>
+<span class="award light" hidden>Lightest</span>
+<small>U-TAE</small></th>
+<td><div class="needs"><span data-input="s2" title="Sentinel-2 · Series · 10 bands">S2</span>
+</div></td>
+<td class="score"><span class="phone-label">mIoU </span>21.75 %<div aria-hidden="true" style="--score:21.75%"></div></td>
+<td class="params"><span class="phone-label">Parameters </span>0.9 M</td>
+<td><a class="checkpoint" href="https://huggingface.co/IGNF/FLAIR-HUB_LPIS-F_utae" aria-label="Hugging Face · LPIS-F_utae" target="_blank" rel="noopener noreferrer"><img src="../assets/huggingface.svg" alt="" width="20" height="20">Hugging Face <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a></td>
+</tr>
+</tbody></table>
+</div>
+<div class="no-models" hidden>
+<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-layers"/></svg><h3>No models for this combination</h3>
+<p></p><button></button></div>
+<div class="catalog-notes">
+<p id="crop-note" hidden>For crop types, the scores of the published weights can differ from the benchmark, which excludes two classes. <a href="https://huggingface.co/datasets/IGNF/FLAIR-HUB" target="_blank" rel="noopener">View benchmark <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a></p>
+<p>The mIoU scores and parameter counts come from the Hugging Face model cards. Scores refer to the official split only (split_1, also called split_flairhub). Compare scores within the same task.</p>
+<details><summary>Which bands do I need? <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chev"/></svg></summary>
+<p>RGB models use BD ORTHO bands 1, 2 and 3. IR and SPOT inputs use bands 4, 1 and 2 (near infrared, red and green). If you have all four aerial bands, select both cards to include either variant.</p>
+<p>Elevation requires both DSM and DTM. Sentinel-1 needs both ascending and descending time series in VV and VH. Sentinel-2 uses all ten bands in the FLAIR-HUB time series.</p>
+</details>
+<div class="links"><a href="../index.html#coverage"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-compare"/></svg> Compare layers</a><a href="https://github.com/IGNF/FLAIR-HUB" target="_blank" rel="noopener">Code on GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg></a></div>
+</div>
+</section>
+<script type="module">
+const root=document.querySelector('.finder');
+const one=s=>root.querySelector(s), many=s=>[...root.querySelectorAll(s)];
+const tr=(a,b)=>document.documentElement.lang==='fr'?a:b;
+const tasks=many('[data-task]'), sensors=many('[data-sensor]');
+const exact=one('#exact'), order=one('#sort'), clear=one('.reset-filter');
+const rows=many('tr[data-model]'), empty=one('.no-models');
+const url=new URL(location.href), query=url.searchParams;
+let family=query.get('task')==='lpis'?'lpis':'lc';
+const selected=new Set();
+for(const sensor of sensors){
+  if((query.get('inputs')||'').split(',').includes(sensor.dataset.sensor)) selected.add(sensor.dataset.sensor);
+}
+exact.checked=query.get('match')==='exact';
+if([...order.options].some(o=>o.value===query.get('sort'))) order.value=query.get('sort');
+const source=k=>k==='ir' || k==='rgb'?'aerial':k;
+const requirements=row=>row.dataset.inputs.split(' ');
+function syncUrl(){
+  const q=new URLSearchParams();
+  if(family!=='lc')q.set('task',family);
+  if(selected.size)q.set('inputs',[...selected].join(','));
+  if(exact.checked)q.set('match','exact');
+  if(order.value!=='score')q.set('sort',order.value);
+  const target=new URL(location.href);
+  target.search=q.toString();
+  if(location.protocol!=='file:')history.replaceState(null,'',target);
+  document.querySelector('.lang a').search=target.search;
+}
+function render(){
+  tasks.forEach(b=>b.setAttribute('aria-pressed',b.dataset.task===family));
+  sensors.forEach(b=>b.setAttribute('aria-pressed',selected.has(b.dataset.sensor)));
+  clear.disabled=!selected.size;
+  exact.disabled=!selected.size;
+  if(!selected.size)exact.checked=false;
+  const sources=new Set([...selected].map(source));
+  const help=!selected.size?tr('Sans sélection, tous les modèles de la tâche sont visibles.','With no selection, all models for this task are shown.'):
+    exact.checked?tr('Le modèle doit utiliser toutes les sources sélectionnées.','Models must use every selected source.'):
+    tr('Le modèle peut utiliser une partie de vos données.','Models may use a subset of your data.');
+  one('#match-help').textContent=help+(selected.has('rgb')&&selected.has('ir')?tr(' Les deux variantes aériennes sont acceptées.',' Either aerial variant is accepted.'):'');
+  const pool=rows.filter(row=>row.dataset.family===family);
+  const compatible=pool.filter(row=>!selected.size||requirements(row).every(k=>selected.has(k)));
+  const matches=compatible.filter(row=>!exact.checked||requirements(row).length===sources.size);
+  const byName=(a,b)=>a.dataset.model.localeCompare(b.dataset.model);
+  const byScore=(a,b)=>b.dataset.miou-a.dataset.miou;
+  const bySize=(a,b)=>a.dataset.params-b.dataset.params;
+  const sort={score:(a,b)=>byScore(a,b)||bySize(a,b),params:(a,b)=>bySize(a,b)||byScore(a,b),name:byName};
+  matches.sort((a,b)=>sort[order.value](a,b)||byName(a,b));
+  const best=Math.max(...matches.map(r=>+r.dataset.miou)), light=Math.min(...matches.map(r=>+r.dataset.params));
+  rows.forEach(row=>row.hidden=!matches.includes(row));
+  const differentSizes=matches.some(r=>+r.dataset.params!==light);
+  const differentScores=matches.some(r=>+r.dataset.miou!==best);
+  const body=one('tbody');
+  for(const row of matches){
+    row.querySelector('.best').hidden=!differentScores||+row.dataset.miou!==best;
+    row.querySelector('.light').hidden=!differentSizes||+row.dataset.params!==light||!row.querySelector('.best').hidden;
+    body.append(row);
+  }
+  const n=matches.length;
+  one('#crop-note').hidden=family!=='lpis';
+  const total=n+' '+(n===1?tr('modèle','model'):tr('modèles','models'));
+  one('.to-results span').textContent=total;
+  one('#result-count').textContent=total+(selected.size?tr(' sur ',' of ')+pool.length:'');
+  one('.catalog-wrap').hidden=!n;
+  one('#score-context').hidden=!n;
+  order.disabled=n<2;
+  empty.hidden=n>0;
+  if(!n){
+    const relax=compatible.length>0;
+    empty.querySelector('p').textContent=relax?
+      tr('Certains modèles utilisent une partie de ces données.','Some models use a subset of these inputs.'):
+      tr('Aucun des poids publiés pour cette tâche ne fonctionne avec ces seules entrées.','None of the published weights for this task work with these inputs alone.');
+    const action=empty.querySelector('button');
+    action.textContent=relax?tr('Voir les modèles compatibles','Show compatible models'):tr('Afficher tous les modèles de la tâche','Show all models for this task');
+    action.onclick=()=>{if(!relax)selected.clear();exact.checked=false;render();one('#result-count').focus();};
+  }
+  syncUrl();
+}
+tasks.forEach(b=>b.onclick=()=>{family=b.dataset.task;render();});
+sensors.forEach(b=>b.onclick=()=>{
+  const k=b.dataset.sensor;
+  if(!selected.delete(k))selected.add(k);
+  render();
+});
+clear.onclick=()=>{selected.clear();render();};
+order.onchange=exact.onchange=render;
+render();
+</script>
+</main>
+<footer id="about">
+<div class="wrap">
+<div><a class="identity" href="../index.html" aria-label="FLAIR"><svg class="wordmark" aria-hidden="true" viewBox="0 0 354 82" fill="currentColor">
+  <path d="M1 1h61v16H20v17h37v16H20v31H1zM74 1h19v63h36v17H74z"/>
+  <path fill="var(--flair-blue)" d="M137 81 171 1h18l34 80-43-24zm43-54-9 22 9-5 9 5z" fill-rule="evenodd"/>
+  <path fill="var(--flair-blue)" d="M233 1h19v80h-19z"/>
+  <path d="M270 1h42c19 0 31 10 31 27 0 12-6 21-16 25l23 28h-24l-20-25h-17v25h-19zm19 16v23h21q14 0 14-12 0-11-14-11z" fill-rule="evenodd"/>
+</svg></a>
+<p>A project of the French National Institute of Geographic and Forest Information.</p>
+<a href="https://www.ign.fr/" target="_blank" rel="noopener">IGN France <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a></div>
+<div><h3>Licence and attribution</h3>
+<p>Data © IGN, released under the <a href="https://www.etalab.gouv.fr/wp-content/uploads/2018/11/open-licence.pdf" target="_blank" rel="noopener">Open Licence 2.0 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg></a>. Please cite the paper for the dataset you use.</p></div>
+<div><h3>Contact</h3><a href="mailto:flair@ign.fr"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-mail"/></svg> flair@ign.fr</a></div>
+<a class="circle" href="#top" aria-label="Back to top"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-up"/></svg></a>
+</div>
+</footer>
+</body></html>

@@ -36,6 +36,7 @@
 <a href="#MODALITIES">{{t('Modalités','Modalities')}}</a>
 {% if ishub %}<a href="{{home}}#coverage">{{t('Comparateur','Compare layers')}} {{icon('right')}}</a>{% endif %}
 <a href="#SUPERVISION">{{t('Annotations','Labels')}}</a>
+{% if ishub %}<a class="extension-nav" href="{{url('models')}}">Model Explorer {{icon('right')}}</a>{% endif %}
 <a href="#ARCHI">{{t('Modèle de référence','Baseline model')}}</a>
 <a href="#FLAIRs">{{t('Défis précédents','Past challenges') if ishub else t('Résultats du défi','Challenge results')}}</a>
 <a href="#citation">Citation</a>
@@ -161,7 +162,7 @@
 {% else %}
 <p>{{t('U-T&T combine deux branches. U-Net extrait les textures de l’image aérienne avec un encodeur ResNet34. U-TAE utilise un mécanisme d’attention pour pondérer les dates de la série Sentinel-2 à plusieurs résolutions.', 'U-T&T combines two branches. U-Net extracts aerial textures with a ResNet34 encoder. U-TAE uses attention to weight different dates in the Sentinel-2 series at several resolutions.')}}</p>
 {% endif %}
-<div class="links">{{ext('https://github.com/IGNF/'+page.code,'GitHub','github')}}<a href="{{home}}#model-{{page.code}}">{{icon('cube')}} {{t('Modèles et poids','Models and weights')}}</a></div>
+<div class="links">{{ext('https://github.com/IGNF/'+page.code,'GitHub','github')}}<a href="{{url('models') if ishub else home+'#model-'+page.code}}">{{icon('cube')}} {{t('Explorer les modèles','Explore models') if ishub else t('Modèles et poids','Models and weights')}} {{icon('right')}}</a></div>
 </section>
 <section id="FLAIRs">
 {% if ishub %}
