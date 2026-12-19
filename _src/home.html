@@ -80,14 +80,14 @@
 <section class="wrap block" id="papers"><h2>Publications</h2>
 {% for d in datasets %}
 {% set pdf='https://arxiv.org/pdf/'+d.arxiv %}
-{% set doi= d.paper if d==hub else 'https://doi.org/10.48550/arXiv.'+d.arxiv %}
+{% set doi= d.paper if d==hub else 'https://doi.org/'+(d.doi if d==two else '10.48550/arXiv.'+d.arxiv) %}
 <article class="paper"><div class="paper-id"><strong>{{d.name}}</strong><div class="venue">{{d.journal}} · {{d.year}}</div></div>
 <div><h3>{{ext(d.paper,d.title)}}</h3>
 <p>{{d.authors}}</p>
 <div class="links">
-<a href="{{doi}}" target="_blank" rel="noopener" title="{{doi}}">DOI{{' arXiv' if d!=hub}} {{icon('out')}}</a>
+<a href="{{doi}}" target="_blank" rel="noopener" title="{{doi}}">DOI{{' arXiv' if d==one}} {{icon('out')}}</a>
 {% if d == hub %}{{ext(pdf,'PDF','file')}}{{ext('https://arxiv.org/abs/'+d.arxiv,t('Prépublication','Preprint'))}}
-{% elif d == two %}{{ext('https://proceedings.neurips.cc/paper_files/paper/2023/file/353ca88f722cdd0c481b999428ae113a-Paper-Datasets_and_Benchmarks.pdf','PDF')}}{{ext('https://neurips.cc/media/PosterPDFs/NeurIPS%202023/73621.png?t=1699528363.252194','Poster')}}{{ext('https://arxiv.org/abs/2305.14467','FLAIR #2 Data Paper')}}
+{% elif d == two %}{{ext('https://proceedings.neurips.cc/paper_files/paper/2023/file/353ca88f722cdd0c481b999428ae113a-Paper-Datasets_and_Benchmarks.pdf','PDF')}}{{ext('https://arxiv.org/abs/'+d.arxiv,t('Prépublication','Preprint'))}}{{ext('https://neurips.cc/media/PosterPDFs/NeurIPS%202023/73621.png?t=1699528363.252194','Poster')}}{{ext('https://arxiv.org/abs/2305.14467','FLAIR #2 Data Paper')}}
 {% else %}{{ext(pdf,'PDF')}}{% endif %}
 </div>{{citation(d)}}</div></article>
 {% endfor %}

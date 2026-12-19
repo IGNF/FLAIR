@@ -320,7 +320,8 @@
     ]
   },
   "FLAIR-2": {
-    "bib": "@inproceedings{ign2023flair2,\n      title={FLAIR: a Country-Scale Land Cover Semantic Segmentation Dataset From Multi-Source Optical Imagery}, \n      author={Anatol Garioud and Nicolas Gonthier and Loic Landrieu and Apolline De Wit and Marion Valette and Marc Poupée and Sébastien Giordano and Boris Wattrelos},\n      year={2023},\n      booktitle={Advances in Neural Information Processing Systems (NeurIPS) 2023},\n      doi={https://doi.org/10.48550/arXiv.2310.13336},\n}",
+    "bib": "@inproceedings{ign2023flair2,\n  title = {{FLAIR}: a Country-Scale Land Cover Semantic Segmentation Dataset From Multi-Source Optical Imagery},\n  author = {Garioud, Anatol and Gonthier, Nicolas and Landrieu, Loic and De Wit, Apolline and Valette, Marion and Poupée, Marc and Giordano, Sébastien and Wattrelos, Boris},\n  booktitle = {Advances in Neural Information Processing Systems},\n  editor = {A. Oh and T. Naumann and A. Globerson and K. Saenko and M. Hardt and S. Levine},\n  year = {2023},\n  volume = {36},\n  pages = {16456--16482},\n  publisher = {Curran Associates, Inc.},\n  doi = {10.52202/075280-0724},\n  url = {https://proceedings.neurips.cc/paper_files/paper/2023/file/353ca88f722cdd0c481b999428ae113a-Paper-Datasets_and_Benchmarks.pdf}\n}",
+    "doi": "10.52202/075280-0724",
     "zip": [
       "https://storage.gra.cloud.ovh.net/v1/AUTH_366279ce616242ebb14161b7991a8461/defi-ia/flair_data_2/flair_aerial_train.zip",
       "https://storage.gra.cloud.ovh.net/v1/AUTH_366279ce616242ebb14161b7991a8461/defi-ia/flair_data_2/flair_2_aerial_test.zip",
