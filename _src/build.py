@@ -37,17 +37,17 @@ HF = "https://huggingface.co/collections/IGNF/"
 datasets = [
     dict(name="FLAIR-HUB", path="FLAIR-HUB/flairhub", year=2026, area=2528, patches=241100,
          domains=74, model="UPerFuse", paper="https://doi.org/10.1016/j.isprsjprs.2026.04.017",
-         journal="ISPRS JPRS", code="FLAIR-HUB", toy=760,
+         journal="ISPRS JPRS", code="FLAIR-HUB", arxiv="2506.07080", toy=760,
          title="FLAIR-HUB: Large-scale multimodal dataset for land cover and crop mapping",
          authors="A. Garioud, S. Giordano, N. David, N. Gonthier"),
     dict(name="FLAIR #2", path="FLAIR2/flair_2", year=2023, area=817, patches=77762,
-         domains=50, model="U-T&T", paper="https://arxiv.org/abs/2310.13336",
-         journal="NeurIPS", code="FLAIR-2", toy=1708, contest=13447,
+         domains=50, model="U-T&T", paper="https://proceedings.neurips.cc/paper_files/paper/2023/hash/353ca88f722cdd0c481b999428ae113a-Abstract-Datasets_and_Benchmarks.html",
+         journal="NeurIPS", code="FLAIR-2", arxiv="2310.13336", toy=1708, contest=13447,
          title="FLAIR: A Country-Scale Land Cover Semantic Segmentation Dataset From Multi-Source Optical Imagery",
          authors="A. Garioud, N. Gonthier, L. Landrieu, A. De Wit, M. Valette, M. Poupée, S. Giordano, B. Wattrelos"),
     dict(name="FLAIR #1", path="FLAIR1/flair_1", year=2022, area=812, patches=77412,
          domains=50, model="U-Net", paper="https://arxiv.org/abs/2211.12979",
-         journal="arXiv", code="FLAIR-1", toy=226, contest=8769,
+         journal="arXiv", code="FLAIR-1", arxiv="2211.12979", toy=226, contest=8769,
          title="FLAIR #1: Semantic segmentation and domain adaptation dataset",
          authors="A. Garioud, S. Peillet, E. Bookjans, S. Giordano, B. Wattrelos")
 ]
